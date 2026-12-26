@@ -1,0 +1,59 @@
+# Render Blueprint: two free Python services and the free public site.
+# Create it at dashboard.render.com > New > Blueprint. Secrets are never stored in this file.
+services:
+  - type: web
+    name: nyc-today-mcp
+    runtime: python
+    plan: free
+    rootDir: mcp-service
+    # The free plan has no separate step for database changes, so they run with the build
+    buildCommand: pip install -r requirements.txt && ../db-migration/migrate.sh
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - mcp-service/**
+        - db-migration/**
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: DATABASE_URL # from Neon; asked for when the Blueprint is created
+        sync: false
+      - key: INGEST_TOKEN # the save key; the weekly Claude run needs the same value
+        generateValue: true
+      - key: SITE_DEPLOY_HOOK_URL # the nyc-today-office deploy hook; add it after the first deploy
+        sync: false
+
+  - type: web
+    name: nyc-today-agents
+    runtime: python
+    plan: free
+    rootDir: agent-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+
+  - type: web
+    name: nyc-today-office
+    runtime: static
+    rootDir: public-site
+    buildCommand: python3 build.py
+    staticPublishPath: ./dist
+    buildFilter:
+      paths:
+        - public-site/**
+        - agent-service/web/**
+        - agent-service/agents/**
+    envVars:
+      - key: SNAPSHOT_URL
+        fromService:
+          name: nyc-today-mcp
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

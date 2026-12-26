@@ -311,10 +311,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <section class="controls" aria-labelledby="h-run">
     <h2 id="h-run">Run the team</h2>
     <div class="runrow">
-      <span class="lbl">Day</span>
-      <div class="seg" role="group" aria-label="Day to research">
-        <button class="btn" type="button" id="dToday" data-day="0" aria-pressed="true">Today</button>
-        <button class="btn" type="button" id="dTomorrow" data-day="1" aria-pressed="false">Tomorrow</button>
+      <span class="lbl">Week</span>
+      <div class="seg" role="group" aria-label="Week to research">
+        <button class="btn" type="button" id="dToday" data-day="0" aria-pressed="true">This week</button>
+        <button class="btn" type="button" id="dTomorrow" data-day="1" aria-pressed="false">Next week</button>
       </div>
       <span class="lbl">Researchers</span>
       <div class="seg" role="group" aria-label="Model">
@@ -351,7 +351,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h2 id="h-hist">Run history</h2>
     <div class="histwrap" id="histWrap">
       <table class="hist" id="hist">
-        <thead><tr><th scope="col">Ran</th><th scope="col">Researcher</th><th scope="col">Day</th><th scope="col">Model</th><th scope="col" class="n">Found</th><th scope="col" class="n">Tokens</th><th scope="col" class="n">Tool calls</th><th scope="col" class="n">Time</th></tr></thead>
+        <thead><tr><th scope="col">Ran</th><th scope="col">Researcher</th><th scope="col">For</th><th scope="col">Model</th><th scope="col" class="n">Found</th><th scope="col" class="n">Tokens</th><th scope="col" class="n">Tool calls</th><th scope="col" class="n">Time</th></tr></thead>
         <tbody id="histBody"></tbody>
       </table>
     </div>
@@ -362,7 +362,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <dialog class="dlg" id="issueDlg" aria-labelledby="issueTitle">
   <div class="dlg-head">
-    <div><h2 id="issueTitle">Today's issue</h2><p class="sub" id="issueSub"></p></div>
+    <div><h2 id="issueTitle">This week's issue</h2><p class="sub" id="issueSub"></p></div>
     <div class="acts"><button class="btn" type="button" id="issueCopy">Copy as text</button><button class="btn" type="button" data-close>Close</button></div>
   </div>
   <div class="dlg-body" id="issueBody"></div>
@@ -840,7 +840,7 @@ function liveLines(w){
   }else{
     var t=todays(w.id);if(!t||!t.kept.length)return out;
     var n=t.kept.length,it=pick(t.kept),dl=dealOf(it);
-    if(n>1)out.push(fit(n+' '+w.def.noun+' TODAY'));
+    if(n>1)out.push(fit(n+' '+w.def.noun+' THIS WEEK'));
     out.push(line(FOUND_VERB[w.id]||'FOUND ',it.name,''));
     if(dl&&str(it.neighborhood))out.push(fit(dl+' IN '+clip(it.neighborhood,24-dl.length-4)));
     if(str(it.neighborhood)&&str(it.time))out.push(fit(clip(it.neighborhood,12)+' '+clip(it.time,11)));
@@ -1584,10 +1584,32 @@ function prettyDate(iso){
   var d=new Date(iso+'T12:00:00Z');
   return d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
 }
+/* Issues cover Monday to Sunday, so a week is named by its Monday. */
+function weekStart(offset){
+  var wd=(new Date(nyDate(0)+'T12:00:00Z').getUTCDay()+6)%7;
+  return nyDate(offset*7-wd);
+}
+function isMonday(iso){return new Date(iso+'T12:00:00Z').getUTCDay()===1;}
+/* lists from before the weekly issue keep their single day */
+function issueDate(iso){var p=prettyDate(iso);return p&&isMonday(iso)?'week of '+p.replace(/^\w+, /,''):p;}
+/* 'Mon–Fri', 'Mon, Wed' or 'Every day' */
+function daysText(it){
+  var ds=it&&Array.isArray(it.days)?it.days.filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d);}).sort():[];
+  if(!ds.length)return '';
+  if(ds.length===7)return 'Every day';
+  var out=[],i=0,name=function(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short'});};
+  while(i<ds.length){
+    var j=i;while(j+1<ds.length&&new Date(ds[j+1])-new Date(ds[j])===864e5)j++;
+    if(j-i>=2)out.push(name(ds[i])+'–'+name(ds[j]));else for(var k=i;k<=j;k++)out.push(name(ds[k]));
+    i=j+1;
+  }
+  return out.join(', ');
+}
+function whenText(it){return [daysText(it),str(it.time)].filter(Boolean).join(' · ');}
 var dayBtns=[document.getElementById('dToday'),document.getElementById('dTomorrow')];
 function labelDays(){
-  dayBtns[0].textContent='Today · '+prettyDate(nyDate(0));
-  dayBtns[1].textContent='Tomorrow · '+prettyDate(nyDate(1));
+  dayBtns[0].textContent='This week · '+prettyDate(weekStart(0));
+  dayBtns[1].textContent='Next week · '+prettyDate(weekStart(1));
 }
 dayBtns.forEach(function(b){
   b.addEventListener('click',function(){
@@ -1667,11 +1689,11 @@ function applyBoss(d){
 function startManager(){
   if(!mcpRef){note('Starting runs needs the live view of this page.');return;}
   if(mgrBusy()||anyBusy())return;
-  var date=nyDate(dayOffset);
+  var date=weekStart(dayOffset);
   boss.ui.btn.disabled=true;note('Starting the Boss...');
   fireText('STAGE: manager | DATE: '+date+' | MODEL: sonnet').then(function(){
     MGR.pending=true;MGR.pendingAt=Date.now();
-    note('The Boss is building the '+prettyDate(date)+' issue on Sonnet 5.5 and calling people in for 1:1s. This takes a few minutes.');
+    note('The Boss is building the '+issueDate(date)+' issue on Sonnet 5.5 and calling people in for 1:1s. This takes a few minutes.');
   },function(err){note(fireError(err));}).then(updateUI);
 }
 
@@ -1695,7 +1717,7 @@ function issueItem(it){
   li.appendChild(l1);
   if(sumText(it))li.appendChild(el('span','what',sumText(it)));
   var place=[str(it.venue)&&str(it.venue)!==str(it.name)?str(it.venue):'',str(it.address),str(it.neighborhood),str(it.borough)].filter(Boolean).join(', ');
-  var l3=el('div','l3');if(place)l3.appendChild(el('span',null,place));if(str(it.time))l3.appendChild(el('span',null,str(it.time)));
+  var l3=el('div','l3');if(place)l3.appendChild(el('span',null,place));if(whenText(it))l3.appendChild(el('span',null,whenText(it)));
   li.appendChild(l3);
   if(str(it.overview))li.appendChild(el('p','overview',str(it.overview)));
   var u=safeUrl(it.url),src=el('div','src');
@@ -1703,13 +1725,21 @@ function issueItem(it){
   li.appendChild(src);
   return li;
 }
-var STATE_TEXT={'not checked':'Vera has not checked this list for this day.','no list':'No list for this day.'};
+/* the seven daily write-ups; a day's picks point at items in the sections by ref */
+function issueDays(d){
+  var byRef={};
+  (Array.isArray(d.sections)?d.sections:[]).forEach(function(s){(s&&Array.isArray(s.items)?s.items:[]).forEach(function(it){if(it&&it.ref)byRef[it.ref]=it;});});
+  return (Array.isArray(d.days)?d.days:[]).filter(function(x){return x&&prettyDate(x.date);}).map(function(x){
+    return {date:x.date,intro:str(x.intro),picks:(Array.isArray(x.picks)?x.picks:[]).map(function(p){return {why:str(p&&p.why),item:p&&byRef[p.ref]};}).filter(function(p){return p.item;})};
+  });
+}
+var STATE_TEXT={'not checked':'Vera has not checked this list for this week.','no list':'No list for this week.'};
 function renderIssue(){
   var d=MGR.issue,body=document.getElementById('issueBody'),sub=document.getElementById('issueSub');
   body.textContent='';
-  if(!d){document.getElementById('issueTitle').textContent='Today’s issue';sub.textContent='';
+  if(!d){document.getElementById('issueTitle').textContent='This week’s issue';sub.textContent='';
     body.appendChild(el('p','empty','No issue yet. Press Build issue on the Boss’s card, or run the whole team, and the Boss puts the checked lists together here.'));return;}
-  document.getElementById('issueTitle').textContent='NYC Today · '+(prettyDate(d.date)||'');
+  document.getElementById('issueTitle').textContent='NYC Today · '+(issueDate(d.date)||'');
   sub.textContent=builtLine(d);
   if(str(d.intro))body.appendChild(el('p','intro',str(d.intro)));
   var picks=Array.isArray(d.picks)?d.picks.filter(function(p){return p&&p.item&&str(p.item.name);}):[];
@@ -1725,6 +1755,18 @@ function renderIssue(){
       ol.appendChild(li);
     });
     ps.appendChild(ol);body.appendChild(ps);
+  }
+  var days=issueDays(d);
+  if(days.length){
+    var ds=el('section');ds.appendChild(el('h3',null,'Day by day'));
+    var dl=el('ul','items');
+    days.forEach(function(x){
+      var li=el('li');li.appendChild(el('span','nm',prettyDate(x.date)));
+      if(x.intro)li.appendChild(el('p','overview',x.intro));
+      x.picks.forEach(function(p){li.appendChild(el('span','what',str(p.item.name)+(p.why?': '+p.why:'')));});
+      dl.appendChild(li);
+    });
+    ds.appendChild(dl);body.appendChild(ds);
   }
   (Array.isArray(d.sections)?d.sections:[]).forEach(function(s){
     if(!s)return;
@@ -1744,10 +1786,14 @@ function renderIssue(){
 }
 function issueText(){
   var d=MGR.issue;if(!d)return '';
-  var out=['NYC Today · '+(prettyDate(d.date)||'')];
+  var out=['NYC Today · '+(issueDate(d.date)||'')];
   if(str(d.intro))out.push('',str(d.intro));
   var picks=Array.isArray(d.picks)?d.picks.filter(function(p){return p&&p.item;}):[];
   if(picks.length){out.push('','EDITOR’S PICKS');picks.forEach(function(p){out.push('- '+str(p.item.name)+(str(p.why)?' — '+str(p.why):''));});}
+  issueDays(d).forEach(function(x){
+    out.push('',prettyDate(x.date).toUpperCase());if(x.intro)out.push(x.intro);
+    x.picks.forEach(function(p){out.push('- '+str(p.item.name)+(p.why?' — '+p.why:''));});
+  });
   (Array.isArray(d.sections)?d.sections:[]).forEach(function(s){
     var items=s&&Array.isArray(s.items)?s.items.filter(function(it){return it&&str(it.name);}):[];
     if(!items.length)return;
@@ -1783,7 +1829,7 @@ var GRADE_CLS={strong:'strong',okay:'okay','needs work':'needs','no data':'none'
 function renderReview(){
   var rv=MGR.review,body=document.getElementById('reviewBody'),sub=document.getElementById('reviewSub');
   body.textContent='';
-  sub.textContent=rv?(prettyDate(rv.date)?prettyDate(rv.date)+' · ':'')+builtLine(rv):'Vera’s scorecard so far';
+  sub.textContent=rv?(issueDate(rv.date)?issueDate(rv.date)+' · ':'')+builtLine(rv):'Vera’s scorecard so far';
   if(rv&&str(rv.summary))body.appendChild(el('p','intro',str(rv.summary)));
   else if(!rv)body.appendChild(el('p','empty','The Boss has not reviewed the team yet. Press Build issue on his card and his review shows up here.'));
   /* scorecard table */
@@ -1870,13 +1916,13 @@ function startRun(w){
   if(w.def.placeholder)return;
   if(!mcpRef){note('Starting runs needs the live view of this page.');return;}
   if(busy(w))return;
-  var date=nyDate(dayOffset),model=modelChoice;
+  var date=weekStart(dayOffset),model=modelChoice;
   w.ui.btn.disabled=true;note('Starting '+w.name+'...');
   fire(w,date,model).then(function(){
     w.pending=true;w.pendingAt=Date.now();
     note(w.def.checker?
       'Vera is re-checking every current list with '+MODEL_NAME[model]+'. This takes a few minutes.':
-      w.name+' is starting on '+w.def.noun+' for '+prettyDate(date)+' with '+MODEL_NAME[model]+'. Vera checks the list right after.');
+      w.name+' is starting on '+w.def.noun+' for the '+issueDate(date)+' with '+MODEL_NAME[model]+'. Vera checks the list right after.');
   },function(err){note(fireError(err));}).then(updateUI);
 }
 
@@ -1908,7 +1954,7 @@ function pipeSteps(){
 function renderPipe(){
   var steps=pipeSteps();
   var d=null,best=-1;RESEARCHERS.forEach(function(a){var r=byId[a.id].run;if(r&&r.date&&(r.startedAt||0)>best){best=r.startedAt||0;d=r.date;}});
-  hPipe.textContent='Latest run'+(prettyDate(d)?' · '+prettyDate(d):'');
+  hPipe.textContent='Latest run'+(issueDate(d)?' · '+issueDate(d):'');
   pipeEl.textContent='';
   steps.forEach(function(s,i){
     var li=document.createElement('li');li.className='step is-'+s.state;li.style.setProperty('--wc',s.who.color);
@@ -1929,11 +1975,11 @@ function anyBusy(){return workers.some(busy);}
 runAllBtn.addEventListener('click',function(){
   if(!mcpRef){note('Starting runs needs the live view of this page.');return;}
   if(anyBusy()||mgrBusy())return;
-  var date=nyDate(dayOffset),model=modelChoice;
+  var date=weekStart(dayOffset),model=modelChoice;
   runAllBtn.disabled=true;note('Starting the team...');
   fireText('STAGE: all | DATE: '+date+' | MODEL: '+model).then(function(){
     RESEARCHERS.forEach(function(a){var w=byId[a.id];w.pending=true;w.pendingAt=Date.now();});
-    note('The team is running for '+prettyDate(date)+' with '+MODEL_NAME[model]+'. All four researchers are working at once, then Vera checks each list in order, then the Boss builds the issue and holds 1:1s. This takes about 40 to 50 minutes.');
+    note('The team is running for the '+issueDate(date)+' with '+MODEL_NAME[model]+'. All four researchers are working at once, then Vera checks each list in order, then the Boss builds the issue and holds 1:1s. A full week can take over an hour.');
   },function(err){note(fireError(err));}).then(updateUI);
 });
 /* Stop: the page writes office/control; every running agent checks it every few pages and stops */
@@ -2070,7 +2116,7 @@ function renderLog(){
 function priceText(it){return [str(it.price),str(it.condition)].filter(Boolean).join(', ');}
 function oneLine(it){
   var place=[str(it.neighborhood),str(it.borough)].filter(Boolean).join(', ');
-  return [str(it.name),sumText(it),place,str(it.time),priceText(it),safeUrl(it.url)].filter(Boolean).join(' — ');
+  return [str(it.name),sumText(it),place,whenText(it),priceText(it),safeUrl(it.url)].filter(Boolean).join(' — ');
 }
 /* Vera's verdict for each item, only when her check is for this exact list */
 var FIXABLE=['summary','overview','venue','address','neighborhood','borough','time','price','condition'];
@@ -2092,6 +2138,7 @@ function withFixes(it,v){
   var o={};for(var k in it)if(Object.prototype.hasOwnProperty.call(it,k))o[k]=it[k];
   if(v&&v.verdict==='fix'&&v.fixes&&typeof v.fixes==='object'){
     FIXABLE.forEach(function(f){if(str(v.fixes[f]))o[f]=str(v.fixes[f]);});
+    if(Array.isArray(v.fixes.days)&&v.fixes.days.length)o.days=v.fixes.days;
   }
   return o;
 }
@@ -2106,7 +2153,7 @@ function renderList(w,d){
   var chk=checkFor(w,d),vmap=verdictMap(chk),checked=!!(chk&&chk.status==='done');
   var head=document.createElement('div');head.className='list-head';
   var hw=document.createElement('div');
-  var h3=document.createElement('h3');h3.textContent=w.def.section+' for '+(prettyDate(d.date)||'the chosen day');
+  var h3=document.createElement('h3');h3.textContent=w.def.section+' for '+(issueDate(d.date)||'the chosen week');
   var sub=document.createElement('p');sub.className='sub';
   var st=d.stats&&typeof d.stats==='object'?d.stats:null;
   var count=all.filter(function(it){return it&&str(it.name);}).length;
@@ -2151,7 +2198,7 @@ function renderList(w,d){
     var l3=document.createElement('div');l3.className='l3';
     var place=[str(it.venue)&&str(it.venue)!==str(it.name)?str(it.venue):'',str(it.address),str(it.neighborhood),str(it.borough)].filter(Boolean).join(', ');
     if(place){var pl=document.createElement('span');pl.textContent=place;l3.appendChild(pl);}
-    if(str(it.time)){var tm=document.createElement('span');tm.textContent=str(it.time);l3.appendChild(tm);}
+    if(whenText(it)){var tm=document.createElement('span');tm.textContent=whenText(it);l3.appendChild(tm);}
     li.appendChild(l3);
     /* a plain-language overview of the place or event, then Vera's note, then the source */
     if(str(it.overview)){var ov=document.createElement('p');ov.className='overview';ov.textContent=str(it.overview);li.appendChild(ov);}

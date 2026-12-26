@@ -1,0 +1,61 @@
+"""Tests for building the public site."""
+
+import json
+import re
+
+import pytest
+
+import build
+
+
+def rendered(snapshot: dict | None = None) -> str:
+    snapshot = snapshot or json.loads((build.HERE / "seed.json").read_text(encoding="utf-8"))
+    return build.render(build.PAGE.read_text(encoding="utf-8"), snapshot, build.load_agents(),
+                        "https://mcp.example/mcp", "https://site.example/")
+
+
+def test_public_script_loads_before_the_page_script() -> None:
+    page = rendered()
+    assert page.index("window.NYC_PUBLIC=") < page.index("public.js") < page.index("function connect()")
+    assert page.count("<title>") == 1 and 'content="https://site.example/preview.png"' in page
+
+
+def test_page_has_no_link_to_claude_capabilities() -> None:
+    assert "window.claude" not in rendered()
+
+
+def test_data_cannot_close_the_script_tag() -> None:
+    evil = {"current": {"publishAt": "2026-11-02T09:00:00-05:00",
+                        "documents": {"issue": {"intro": "</script><script>alert(1)</script>"}}}, "next": None}
+    page = rendered(evil)
+    assert "<script>alert(1)" not in page
+    data = re.search(r"window\.NYC_PUBLIC=(.*?);</script>", page).group(1)
+    assert json.loads(data)["snapshot"] == evil
+
+
+def test_seed_has_no_private_documents() -> None:
+    seed = json.loads((build.HERE / "seed.json").read_text(encoding="utf-8"))
+    assert "issue" in seed["current"]["documents"] and "control" not in seed["current"]["documents"]
+
+
+def test_all_agents_load() -> None:
+    agents = build.load_agents()
+    assert [a["id"] for a in agents] == build.AGENT_ORDER
+    assert all(a["name"] and a["model"] and a["body"] for a in agents)
+
+
+def test_unreachable_service_stops_the_build(monkeypatch) -> None:
+    def down(*_, **__):
+        raise OSError("down")
+
+    monkeypatch.setattr(build.urllib.request, "urlopen", down)
+    with pytest.raises(SystemExit):
+        build.fetch_snapshot("https://mcp.example", tries=2, wait=0)
+
+
+def test_seed_used_until_something_is_published(monkeypatch) -> None:
+    monkeypatch.setenv("SNAPSHOT_URL", "https://mcp.example")
+    waiting = {"publishAt": "2099-01-05T09:00:00-05:00", "documents": {}}
+    monkeypatch.setattr(build, "fetch_snapshot", lambda _: {"current": None, "next": waiting})
+    snapshot = build.load_snapshot()
+    assert snapshot["current"]["documents"]["issue"] and snapshot["next"] == waiting
