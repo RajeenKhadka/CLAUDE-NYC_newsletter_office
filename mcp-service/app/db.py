@@ -20,4 +20,5 @@ def get_connection() -> psycopg.Connection:
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("DATABASE_URL is not set. Run `neon link` or add it to .env.local in the repo root.")
-    return psycopg.connect(url)
+    # Neon's pooler shares server connections, so don't leave prepared statements on them
+    return psycopg.connect(url, prepare_threshold=None)

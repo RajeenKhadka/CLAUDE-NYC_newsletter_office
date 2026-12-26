@@ -10,7 +10,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from migrate import MIGRATIONS_DIR, changesets, checksum, migrate, status
+from migrate import MIGRATIONS_DIR, changesets, checksum, direct_url, migrate, status
 
 
 def test_changesets_sorted_by_number(tmp_path: Path) -> None:
@@ -38,6 +38,13 @@ def test_checksum_ignores_line_endings(tmp_path: Path) -> None:
     a.write_bytes(b"select 1;\nselect 2;\n")
     b.write_bytes(b"select 1;\r\nselect 2;\r\n")
     assert checksum(a) == checksum(b)
+
+
+def test_neon_pooled_address_becomes_direct() -> None:
+    tail = "c-1.us-east-2.aws.neon.tech/neondb?sslmode=require"
+    assert direct_url(f"postgresql://u:p@ep-cool-name-123-pooler.{tail}") == f"postgresql://u:p@ep-cool-name-123.{tail}"
+    for url in [f"postgresql://u:p@ep-cool-name-123.{tail}", "postgresql://u:p@localhost/my-pooler.db"]:
+        assert direct_url(url) == url
 
 
 def test_repo_changesets_are_valid() -> None:
