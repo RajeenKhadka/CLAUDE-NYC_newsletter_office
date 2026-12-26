@@ -1561,7 +1561,7 @@ var teamEl=document.getElementById('team');
 var listsEl=document.getElementById('lists');
 var TRIGGER_ID='YOUR_OFFICE_RUN_TASK_ID';
 var dbRef=null,mcpRef=null,dayOffset=0,modelChoice='opus';
-var MODEL_NAME={opus:'Opus 5.5',sonnet:'Sonnet 5.5'};
+var MODEL_NAME={opus:'Opus 5.6',sonnet:'Sonnet 5.6'};
 
 function note(t){noteEl.textContent=t;}
 function str(v){return typeof v==='string'?v.trim():'';}
@@ -1654,7 +1654,7 @@ var BOSS_WC='#6b7fb0';
 (function(){
   var c=document.createElement('div');c.className='card';c.style.setProperty('--wc',BOSS_WC);
   c.innerHTML='<span class="who"><span class="dot"></span><span class="name">The Boss</span><span class="role">Manager</span></span>'+
-    '<span class="model">Sonnet 5.5 · puts the issue together and reviews the team from Vera’s scorecard</span>'+
+    '<span class="model">Sonnet 5.6 · puts the issue together and reviews the team from Vera’s scorecard</span>'+
     '<span class="task"></span><span class="track"><span class="fill"></span></span>'+
     '<span class="foot"><span class="chip"></span><span class="pct"></span></span>'+
     '<span class="acts"><button class="btn primary" type="button" id="run-boss">Build issue</button>'+
@@ -1693,7 +1693,7 @@ function startManager(){
   boss.ui.btn.disabled=true;note('Starting the Boss...');
   fireText('STAGE: manager | DATE: '+date+' | MODEL: sonnet').then(function(){
     MGR.pending=true;MGR.pendingAt=Date.now();
-    note('The Boss is building the '+issueDate(date)+' issue on Sonnet 5.5 and calling people in for 1:1s. This takes a few minutes.');
+    note('The Boss is building the '+issueDate(date)+' issue on Sonnet 5.6 and calling people in for 1:1s. This takes a few minutes.');
   },function(err){note(fireError(err));}).then(updateUI);
 }
 
@@ -1708,7 +1708,7 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function agentColor(id){return byId[id]?(id==='boss'?BOSS_WC:byId[id].color):'var(--muted)';}
 function builtLine(d){
   var t=typeof d.builtAt==='number'?new Date(d.builtAt).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
-  return 'Built by the Boss · Sonnet 5.5'+(t?' · '+t:'');
+  return 'Built by the Boss · Sonnet 5.6'+(t?' · '+t:'');
 }
 function issueItem(it){
   var li=el('li');
@@ -2051,7 +2051,7 @@ function updateUI(){
     var u=w.ui;
     var role=w.def.section+(MOOD_TAG[w.mood]?' · '+MOOD_TAG[w.mood]:'');
     if(u.role.textContent!==role)u.role.textContent=role;
-    var m=MODEL_NAME[(w.run&&w.run.model)||'opus']||'Opus 5.5';
+    var m=MODEL_NAME[(w.run&&w.run.model)||'opus']||'Opus 5.6';
     if(w.def.placeholder){
       u.model.textContent='LLM not connected · '+w.def.blurb;
       u.task.textContent='Desk is ready. Connect an LLM to put '+w.name+' to work.';

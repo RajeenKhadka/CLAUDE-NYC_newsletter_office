@@ -143,7 +143,7 @@ The IDs in this repo are placeholders. To run it:
 1. Create a [Neon](https://neon.com) project and copy its connection string.
 2. In [Render](https://dashboard.render.com), choose **New > Blueprint** and pick this repo. Paste the connection string as `DATABASE_URL`, and leave `SITE_DEPLOY_HOOK_URL` empty for now.
 3. When it has deployed, copy the **Deploy Hook** from the `nyc-today-office` settings into `SITE_DEPLOY_HOOK_URL` on `nyc-today-mcp`.
-4. Give the scheduled task's Claude environment the `INGEST_TOKEN` value from `nyc-today-mcp`, as a network secret for that service's host.
+4. Give the scheduled task's Claude environment the `INGEST_TOKEN` value from `nyc-today-mcp`, as a network secret for that service's host. That environment also needs unrestricted network access, because the agents open a different set of venue and event sites every week.
 5. In the task's prompt, replace `YOUR_MCP_SERVICE_URL` with the `nyc-today-mcp` address, and schedule it for Sunday.
 
 Free services sleep after 15 idle minutes and take about a minute to wake. The public site is static, so it never sleeps.
