@@ -46,3 +46,12 @@ def test_routes() -> None:
     assert client.get("/offices/nyc_today/agents/rio").json()["meta"]["section"] == "Happy Hours"
     assert client.get("/offices/nyc_today/agents/nobody").status_code == 404
     assert client.get("/offices/nyc_today/prompt").text.startswith("You run the")
+
+
+def test_nyc_today_prompt_is_weekly() -> None:
+    prompt = build_prompt(load_office("nyc_today"))
+    assert "=== PUBLISH" in prompt
+    # daily placeholders the orchestration no longer fills in
+    assert "<Month D" not in prompt and "13 ITEM SHAPE" not in prompt
+    for name in ["rio", "fern", "basil", "juno"]:
+        assert "<DAYS>" in load_office("nyc_today").agents[name].body

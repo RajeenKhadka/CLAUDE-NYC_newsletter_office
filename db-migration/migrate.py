@@ -27,12 +27,20 @@ FILENAME = re.compile(r"^(\d{3})_[a-z0-9_]+\.sql$")
 LOCK_ID = 718_224_001
 
 
+def direct_url(url: str) -> str:
+    """Neon's direct address for its pooled one ("ep-name-pooler.region...").
+
+    The pooler can switch server connections between statements, which would leave the migration lock held.
+    """
+    return re.sub(r"(@ep-[a-z0-9-]+)-pooler\.", r"\1.", url, count=1)
+
+
 def get_connection() -> psycopg.Connection:
     """Open a connection to DATABASE_URL. Use it in a `with` block so it closes."""
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("DATABASE_URL is not set. Run `neon link` or add it to .env.local in the repo root.")
-    return psycopg.connect(url)
+    return psycopg.connect(direct_url(url))
 
 
 def changesets(directory: Path = MIGRATIONS_DIR) -> list[Path]:

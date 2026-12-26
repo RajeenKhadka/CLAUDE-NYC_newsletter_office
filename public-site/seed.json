@@ -1,0 +1,3047 @@
+{
+ "current": {
+  "publishAt": "2026-11-10T09:00:00-05:00",
+  "documents": {
+   "checks-basil": {
+    "checkId": "chk-1794348717102",
+    "counts": {
+     "drop": 0,
+     "fix": 1,
+     "ok": 2
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348785094,
+    "forRunId": "run-1794347812301",
+    "log": [
+     {
+      "agent": "vera",
+      "kind": "info",
+      "msg": "Checking 3 food picks from Basil",
+      "t": 1794348717102
+     },
+     {
+      "agent": "vera",
+      "kind": "deliver",
+      "msg": "Checked Basil's list: 2 OK, 1 fixed, 0 dropped",
+      "t": 1794348785094
+     }
+    ],
+    "model": "opus",
+    "notes": "Ruta Oaxaca's OpenTable page lists Taco Tuesday as weekly but gives no time window for it.",
+    "startedAt": 1794348717102,
+    "stats": {
+     "durationMs": 35330,
+     "items": 3,
+     "model": "opus",
+     "toolUses": 8,
+     "totalTokens": 54563
+    },
+    "status": "done",
+    "target": "basil",
+    "verdicts": [
+     {
+      "checkedUrl": "https://themermaidnyc.com/the-mermaid-inn-upper-west-side-menus",
+      "fixes": {},
+      "index": 0,
+      "issue": "",
+      "name": "The Mermaid Inn Upper West Side",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://opentable.com/r/ruta-oaxaca-astoria-queens",
+      "fixes": {
+       "time": "11am–10pm"
+      },
+      "index": 1,
+      "issue": "Page shows Tuesday hours 11am–10pm but doesn't say the taco deal runs all day.",
+      "name": "Ruta Oaxaca Astoria",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://www.doscaminos.com/location/dos-caminos-lexington/",
+      "fixes": {},
+      "index": 2,
+      "issue": "",
+      "name": "Dos Caminos Lexington",
+      "verdict": "ok"
+     }
+    ]
+   },
+   "checks-fern": {
+    "checkId": "chk-1794348648175",
+    "counts": {
+     "drop": 0,
+     "fix": 2,
+     "ok": 2
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348717076,
+    "forRunId": "run-1794347812300",
+    "log": [
+     {
+      "agent": "vera",
+      "kind": "info",
+      "msg": "Checking 4 free events from Fern",
+      "t": 1794348648175
+     },
+     {
+      "agent": "vera",
+      "kind": "deliver",
+      "msg": "Checked Fern's list: 2 OK, 2 fixed, 0 dropped",
+      "t": 1794348717076
+     }
+    ],
+    "model": "opus",
+    "notes": "The MSM concert is also livestreamed, but it is still in person.",
+    "startedAt": 1794348648175,
+    "stats": {
+     "durationMs": 36272,
+     "items": 4,
+     "model": "opus",
+     "toolUses": 7,
+     "totalTokens": 55524
+    },
+    "status": "done",
+    "target": "fern",
+    "verdicts": [
+     {
+      "checkedUrl": "https://www.millertheatre.com/events/hub-new-music",
+      "fixes": {},
+      "index": 0,
+      "issue": "",
+      "name": "Pop-Up Concert: Hub New Music",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://www.msmnyc.edu/performances/camerata-nova-wind-ensemble-11-10-2026/",
+      "fixes": {
+       "summary": "MSM wind ensemble plays Stravinsky, Strauss, Barry and Lang."
+      },
+      "index": 1,
+      "issue": "The page doesn't call it a student group or call the Barry and Lang pieces new works.",
+      "name": "Camerata Nova Wind Ensemble",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://southstreetseaportmuseum.org/diwali",
+      "fixes": {},
+      "index": 2,
+      "issue": "",
+      "name": "Diwali Celebration at the Seaport Museum",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://www.eventbrite.com/e/phil-taylor-in-conversation-with-stanley-wolukau-wanambwa-tickets-2003090020172",
+      "fixes": {
+       "condition": "Free registration required; entry first come, first served",
+       "summary": "Talk with artist and writer Stanley Wolukau-Wanambwa, Cooper Union's Fall 2026 Wolf Chair."
+      },
+      "index": 3,
+      "issue": "Page calls him an artist and writer, not a photographer and critic, and says entry, not seating, is first come.",
+      "name": "Phil Taylor with Stanley Wolukau-Wanambwa",
+      "verdict": "fix"
+     }
+    ]
+   },
+   "checks-juno": {
+    "checkId": "chk-1794348785131",
+    "counts": {
+     "drop": 0,
+     "fix": 4,
+     "ok": 1
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348882823,
+    "forRunId": "run-1794347812302",
+    "log": [
+     {
+      "agent": "vera",
+      "kind": "info",
+      "msg": "Checking 5 live shows from Juno",
+      "t": 1794348785131
+     },
+     {
+      "agent": "vera",
+      "kind": "deliver",
+      "msg": "Checked Juno's list: 1 OK, 4 fixed, 0 dropped",
+      "t": 1794348882823
+     }
+    ],
+    "model": "opus",
+    "notes": "Birdland's 7pm set shows 'Sales Ended', so only the 9:30pm set is listed.",
+    "startedAt": 1794348785131,
+    "stats": {
+     "durationMs": 59669,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 12,
+     "totalTokens": 57140
+    },
+    "status": "done",
+    "target": "juno",
+    "verdicts": [
+     {
+      "checkedUrl": "https://www.birdlandjazz.com/tm-event/houston-person-quintet-92nd-birthday-celebration-2/",
+      "fixes": {
+       "condition": "Ages 10+"
+      },
+      "index": 0,
+      "issue": "The page lists no $20 food or drink minimum, only ages 10+.",
+      "name": "Houston Person Quintet: 92nd Birthday Celebration",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://ticketing.jazz.org/21701/",
+      "fixes": {
+       "summary": "Jazz nonet led by Jon Gordon playing a new commissioned work"
+      },
+      "index": 1,
+      "issue": "The page calls 'Michel' a new commission, never a suite.",
+      "name": "Jon Gordon Nonet",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://www.zincbar.com/event/tsutomu-nakai-7/",
+      "fixes": {},
+      "index": 2,
+      "issue": "",
+      "name": "Tsutomu Nakai",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://lpr.com/lpr_events/bedouine26nyc/",
+      "fixes": {
+       "overview": "Bedouine is singer Azniv Korkejian. Her new album, Neon Summer Skin, moves from folk toward fuller, orchestral arrangements. All ages."
+      },
+      "index": 3,
+      "issue": "The page never says 'gentle fingerpicked' and describes the new album as fuller and orchestral.",
+      "name": "Bedouine",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://lpr.com/lpr_events/six6026nyc/",
+      "fixes": {
+       "overview": "Six60 blends soul, rock, dubstep and drum and bass, with hard-rocking guitar and heavy bass."
+      },
+      "index": 4,
+      "issue": "The page doesn't mention 'big melodies' or 'long jams'.",
+      "name": "Six60",
+      "verdict": "fix"
+     }
+    ]
+   },
+   "checks-rio": {
+    "checkId": "chk-1794348525515",
+    "counts": {
+     "drop": 0,
+     "fix": 3,
+     "ok": 2
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348639456,
+    "forRunId": "run-1794347812299",
+    "log": [
+     {
+      "agent": "vera",
+      "kind": "info",
+      "msg": "Checking 5 happy hours from Rio",
+      "t": 1794348525515
+     },
+     {
+      "agent": "vera",
+      "kind": "deliver",
+      "msg": "Checked Rio's list: 2 OK, 3 fixed, 0 dropped",
+      "t": 1794348639456
+     }
+    ],
+    "model": "opus",
+    "notes": "Fonda's menu page shows two slightly different Park Slope schedules, but both say Tuesday 4–6pm.",
+    "startedAt": 1794348525515,
+    "stats": {
+     "durationMs": 79480,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 16,
+     "totalTokens": 62987
+    },
+    "status": "done",
+    "target": "rio",
+    "verdicts": [
+     {
+      "checkedUrl": "https://www.themermaidnyc.com/menu/happy-hour/",
+      "fixes": {
+       "overview": "A casual Greenwich Village seafood spot with a raw bar of East and West Coast oysters and New England-inspired dishes."
+      },
+      "index": 0,
+      "issue": "OpenTable calls it casual dining, not upscale-casual.",
+      "name": "Mermaid Oyster Bar",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://elveznyc.com",
+      "fixes": {},
+      "index": 1,
+      "issue": "",
+      "name": "El Vez",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://www.boucherieus.com/la-grande-boucherie-menus/",
+      "fixes": {},
+      "index": 2,
+      "issue": "",
+      "name": "La Grande Boucherie",
+      "verdict": "ok"
+     },
+     {
+      "checkedUrl": "https://fondarestaurant.com/menus/#happy",
+      "fixes": {
+       "overview": "A Mexican restaurant serving contemporary urban Mexican food and cocktails in a relaxed setting.",
+       "summary": "$7 beer, $8 wine, $9 sangria, $11 classic margarita, $12 botanas"
+      },
+      "index": 3,
+      "issue": "Only the classic margarita is $11, and the site never says authentic or fun.",
+      "name": "Fonda",
+      "verdict": "fix"
+     },
+     {
+      "checkedUrl": "https://www.thebonnie.com/menus",
+      "fixes": {
+       "overview": "An Astoria gastropub serving cocktails and upscale pub fare, with outdoor seating and weekend brunch."
+      },
+      "index": 4,
+      "issue": "Site calls it a gastropub with pub fare; a seasonal dinner menu isn't mentioned.",
+      "name": "The Bonnie",
+      "verdict": "fix"
+     }
+    ]
+   },
+   "history": {
+    "runs": [
+     {
+      "agent": "basil",
+      "date": "2026-10-19",
+      "durationMs": 691879,
+      "finishedAt": 1792422778412,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792421901039",
+      "toolUses": 124,
+      "totalTokens": 135381
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-19",
+      "durationMs": 390659,
+      "finishedAt": 1792422778413,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792421901039",
+      "toolUses": 82,
+      "totalTokens": 101371
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 87748,
+      "finishedAt": 1792422958923,
+      "fixed": 4,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792422820773",
+      "target": "rio",
+      "toolUses": 18,
+      "totalTokens": 58631
+     },
+     {
+      "agent": "vera",
+      "checked": 3,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 30028,
+      "finishedAt": 1792423028137,
+      "fixed": 2,
+      "items": 3,
+      "model": "opus",
+      "runId": "chk-1792422971546",
+      "target": "fern",
+      "toolUses": 6,
+      "totalTokens": 51336
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 85070,
+      "finishedAt": 1792423162404,
+      "fixed": 2,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792423028175",
+      "target": "basil",
+      "toolUses": 17,
+      "totalTokens": 58502
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 46737,
+      "finishedAt": 1792423249303,
+      "fixed": 2,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792423162448",
+      "target": "juno",
+      "toolUses": 8,
+      "totalTokens": 54329
+     },
+     {
+      "agent": "rio",
+      "date": "2026-10-19",
+      "durationMs": 255614,
+      "finishedAt": 1792463362807,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792462826003",
+      "toolUses": 51,
+      "totalTokens": 83198
+     },
+     {
+      "agent": "fern",
+      "date": "2026-10-19",
+      "durationMs": 402437,
+      "finishedAt": 1792463362808,
+      "items": 2,
+      "model": "opus",
+      "runId": "run-1792462826004",
+      "toolUses": 100,
+      "totalTokens": 110795
+     },
+     {
+      "agent": "basil",
+      "date": "2026-10-19",
+      "durationMs": 440547,
+      "finishedAt": 1792463362809,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1792462826005",
+      "toolUses": 92,
+      "totalTokens": 108586
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-19",
+      "durationMs": 167794,
+      "finishedAt": 1792463362810,
+      "items": 2,
+      "model": "opus",
+      "runId": "run-1792462826006",
+      "toolUses": 40,
+      "totalTokens": 72635
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 73001,
+      "finishedAt": 1792463521344,
+      "fixed": 2,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792463407828",
+      "target": "rio",
+      "toolUses": 14,
+      "totalTokens": 58366
+     },
+     {
+      "agent": "vera",
+      "checked": 2,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 41229,
+      "finishedAt": 1792463597548,
+      "fixed": 0,
+      "items": 2,
+      "model": "opus",
+      "runId": "chk-1792463533730",
+      "target": "fern",
+      "toolUses": 7,
+      "totalTokens": 51503
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 62347,
+      "finishedAt": 1792463695832,
+      "fixed": 2,
+      "items": 4,
+      "model": "opus",
+      "runId": "chk-1792463604726",
+      "target": "basil",
+      "toolUses": 13,
+      "totalTokens": 55670
+     },
+     {
+      "agent": "vera",
+      "checked": 2,
+      "date": "2026-10-19",
+      "dropped": 0,
+      "durationMs": 38794,
+      "finishedAt": 1792463765858,
+      "fixed": 1,
+      "items": 2,
+      "model": "opus",
+      "runId": "chk-1792463703010",
+      "target": "juno",
+      "toolUses": 6,
+      "totalTokens": 52140
+     },
+     {
+      "agent": "boss",
+      "date": "2026-10-19",
+      "durationMs": 29084,
+      "finishedAt": 1792463932342,
+      "items": 13,
+      "model": "sonnet",
+      "runId": "mgr-1792463773763",
+      "toolUses": 1,
+      "totalTokens": 48669
+     },
+     {
+      "agent": "rio",
+      "date": "2026-10-21",
+      "durationMs": 385549,
+      "finishedAt": 1792557089274,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1792556414781",
+      "toolUses": 91,
+      "totalTokens": 97066
+     },
+     {
+      "agent": "fern",
+      "date": "2026-10-21",
+      "durationMs": 408679,
+      "finishedAt": 1792557089274,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1792556414782",
+      "toolUses": 86,
+      "totalTokens": 102254
+     },
+     {
+      "agent": "basil",
+      "date": "2026-10-21",
+      "durationMs": 560344,
+      "finishedAt": 1792557089274,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792556414783",
+      "toolUses": 93,
+      "totalTokens": 119383
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-21",
+      "durationMs": 354416,
+      "finishedAt": 1792557089274,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792556414784",
+      "toolUses": 79,
+      "totalTokens": 87587
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 67458,
+      "finishedAt": 1792557226594,
+      "fixed": 4,
+      "items": 4,
+      "model": "opus",
+      "runId": "chk-1792557112846",
+      "target": "rio",
+      "toolUses": 12,
+      "totalTokens": 57451
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 51522,
+      "finishedAt": 1792557327194,
+      "fixed": 2,
+      "items": 4,
+      "model": "opus",
+      "runId": "chk-1792557240828",
+      "target": "fern",
+      "toolUses": 8,
+      "totalTokens": 54880
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 60268,
+      "finishedAt": 1792557431123,
+      "fixed": 0,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792557335229",
+      "target": "basil",
+      "toolUses": 13,
+      "totalTokens": 56949
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 103424,
+      "finishedAt": 1792557575890,
+      "fixed": 2,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792557431131",
+      "target": "juno",
+      "toolUses": 18,
+      "totalTokens": 58348
+     },
+     {
+      "agent": "boss",
+      "date": "2026-10-21",
+      "durationMs": 32175,
+      "finishedAt": 1792557698148,
+      "items": 16,
+      "model": "sonnet",
+      "runId": "mgr-1792557604747",
+      "toolUses": 2,
+      "totalTokens": 54379
+     },
+     {
+      "agent": "rio",
+      "date": "2026-10-21",
+      "durationMs": 433161,
+      "finishedAt": 1792627760771,
+      "items": 6,
+      "model": "opus",
+      "runId": "run-1792627231020",
+      "toolUses": 108,
+      "totalTokens": 119005
+     },
+     {
+      "agent": "fern",
+      "date": "2026-10-21",
+      "durationMs": 431317,
+      "finishedAt": 1792627760771,
+      "items": 6,
+      "model": "opus",
+      "runId": "run-1792627231020",
+      "toolUses": 134,
+      "totalTokens": 129385
+     },
+     {
+      "agent": "basil",
+      "date": "2026-10-21",
+      "durationMs": 397568,
+      "finishedAt": 1792627760771,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792627231020",
+      "toolUses": 100,
+      "totalTokens": 111826
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-21",
+      "durationMs": 292844,
+      "finishedAt": 1792627760771,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792627231020",
+      "toolUses": 86,
+      "totalTokens": 91767
+     },
+     {
+      "agent": "vera",
+      "checked": 6,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 69095,
+      "finishedAt": 1792627882804,
+      "fixed": 2,
+      "items": 6,
+      "model": "opus",
+      "runId": "chk-1792627773372",
+      "target": "rio",
+      "toolUses": 15,
+      "totalTokens": 58720
+     },
+     {
+      "agent": "vera",
+      "checked": 6,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 48901,
+      "finishedAt": 1792627970095,
+      "fixed": 3,
+      "items": 6,
+      "model": "opus",
+      "runId": "chk-1792627892337",
+      "target": "fern",
+      "toolUses": 12,
+      "totalTokens": 57266
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 60498,
+      "finishedAt": 1792628068187,
+      "fixed": 4,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792627979249",
+      "target": "basil",
+      "toolUses": 11,
+      "totalTokens": 57721
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-21",
+      "dropped": 0,
+      "durationMs": 44303,
+      "finishedAt": 1792628147871,
+      "fixed": 1,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792628077511",
+      "target": "juno",
+      "toolUses": 12,
+      "totalTokens": 56050
+     },
+     {
+      "agent": "boss",
+      "date": "2026-10-21",
+      "durationMs": 29258,
+      "finishedAt": 1792628261472,
+      "items": 21,
+      "model": "sonnet",
+      "runId": "mgr-1792628155476",
+      "toolUses": 2,
+      "totalTokens": 55555
+     },
+     {
+      "agent": "rio",
+      "date": "2026-10-24",
+      "durationMs": 452904,
+      "finishedAt": 1792886154231,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1792885570331",
+      "toolUses": 89,
+      "totalTokens": 103937
+     },
+     {
+      "agent": "fern",
+      "date": "2026-10-24",
+      "durationMs": 295777,
+      "finishedAt": 1792886154329,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792885570331",
+      "toolUses": 70,
+      "totalTokens": 93049
+     },
+     {
+      "agent": "basil",
+      "date": "2026-10-24",
+      "durationMs": 341511,
+      "finishedAt": 1792886154363,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1792885570331",
+      "toolUses": 78,
+      "totalTokens": 98179
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-24",
+      "durationMs": 302722,
+      "finishedAt": 1792886154399,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792885570331",
+      "toolUses": 80,
+      "totalTokens": 95071
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-10-24",
+      "dropped": 0,
+      "durationMs": 51568,
+      "finishedAt": 1792886273035,
+      "fixed": 1,
+      "items": 4,
+      "model": "opus",
+      "runId": "chk-1792886182743",
+      "target": "rio",
+      "toolUses": 9,
+      "totalTokens": 55595
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-24",
+      "dropped": 0,
+      "durationMs": 62513,
+      "finishedAt": 1792886374819,
+      "fixed": 1,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792886283803",
+      "target": "fern",
+      "toolUses": 11,
+      "totalTokens": 56338
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-10-24",
+      "dropped": 1,
+      "durationMs": 106841,
+      "finishedAt": 1792886518294,
+      "fixed": 1,
+      "items": 3,
+      "model": "opus",
+      "runId": "chk-1792886382862",
+      "target": "basil",
+      "toolUses": 25,
+      "totalTokens": 62452
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-24",
+      "dropped": 0,
+      "durationMs": 49401,
+      "finishedAt": 1792886604592,
+      "fixed": 2,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792886518329",
+      "target": "juno",
+      "toolUses": 11,
+      "totalTokens": 55619
+     },
+     {
+      "agent": "boss",
+      "date": "2026-10-24",
+      "durationMs": 22975,
+      "finishedAt": 1792886737585,
+      "items": 16,
+      "model": "sonnet",
+      "runId": "mgr-1792886629775",
+      "toolUses": 1,
+      "totalTokens": 51298
+     },
+     {
+      "agent": "rio",
+      "date": "2026-10-25",
+      "durationMs": 526841,
+      "finishedAt": 1792937502955,
+      "items": 6,
+      "model": "opus",
+      "runId": "run-1792936722051",
+      "toolUses": 118,
+      "totalTokens": 116873
+     },
+     {
+      "agent": "fern",
+      "date": "2026-10-25",
+      "durationMs": 389547,
+      "finishedAt": 1792937502958,
+      "items": 6,
+      "model": "opus",
+      "runId": "run-1792936722051",
+      "toolUses": 95,
+      "totalTokens": 105931
+     },
+     {
+      "agent": "basil",
+      "date": "2026-10-25",
+      "durationMs": 645351,
+      "finishedAt": 1792937502960,
+      "items": 3,
+      "model": "opus",
+      "runId": "run-1792936722051",
+      "toolUses": 126,
+      "totalTokens": 133879
+     },
+     {
+      "agent": "juno",
+      "date": "2026-10-25",
+      "durationMs": 291335,
+      "finishedAt": 1792937502962,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1792936722051",
+      "toolUses": 69,
+      "totalTokens": 87364
+     },
+     {
+      "agent": "vera",
+      "checked": 6,
+      "date": "2026-10-25",
+      "dropped": 0,
+      "durationMs": 74477,
+      "finishedAt": 1792937664257,
+      "fixed": 1,
+      "items": 6,
+      "model": "opus",
+      "runId": "chk-1792937540975",
+      "target": "rio",
+      "toolUses": 17,
+      "totalTokens": 60686
+     },
+     {
+      "agent": "vera",
+      "checked": 6,
+      "date": "2026-10-25",
+      "dropped": 0,
+      "durationMs": 49638,
+      "finishedAt": 1792937751865,
+      "fixed": 1,
+      "items": 6,
+      "model": "opus",
+      "runId": "chk-1792937673026",
+      "target": "fern",
+      "toolUses": 10,
+      "totalTokens": 56368
+     },
+     {
+      "agent": "vera",
+      "checked": 3,
+      "date": "2026-10-25",
+      "dropped": 0,
+      "durationMs": 35003,
+      "finishedAt": 1792937819833,
+      "fixed": 2,
+      "items": 3,
+      "model": "opus",
+      "runId": "chk-1792937751873",
+      "target": "basil",
+      "toolUses": 7,
+      "totalTokens": 54017
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-10-25",
+      "dropped": 0,
+      "durationMs": 48200,
+      "finishedAt": 1792937905842,
+      "fixed": 1,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1792937819842",
+      "target": "juno",
+      "toolUses": 10,
+      "totalTokens": 55594
+     },
+     {
+      "agent": "boss",
+      "date": "2026-10-25",
+      "durationMs": 33480,
+      "finishedAt": 1792938050668,
+      "items": 19,
+      "model": "sonnet",
+      "runId": "mgr-1792937914051",
+      "toolUses": 1,
+      "totalTokens": 53322
+     },
+     {
+      "agent": "rio",
+      "date": "2026-11-10",
+      "durationMs": 457485,
+      "finishedAt": 1794348453765,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1794347812299",
+      "toolUses": 70,
+      "totalTokens": 106787
+     },
+     {
+      "agent": "fern",
+      "date": "2026-11-10",
+      "durationMs": 381761,
+      "finishedAt": 1794348472412,
+      "items": 4,
+      "model": "opus",
+      "runId": "run-1794347812300",
+      "toolUses": 99,
+      "totalTokens": 130127
+     },
+     {
+      "agent": "basil",
+      "date": "2026-11-10",
+      "durationMs": 317471,
+      "finishedAt": 1794348485036,
+      "items": 3,
+      "model": "opus",
+      "runId": "run-1794347812301",
+      "toolUses": 74,
+      "totalTokens": 110650
+     },
+     {
+      "agent": "juno",
+      "date": "2026-11-10",
+      "durationMs": 503373,
+      "finishedAt": 1794348498674,
+      "items": 5,
+      "model": "opus",
+      "runId": "run-1794347812302",
+      "toolUses": 118,
+      "totalTokens": 141708
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-11-10",
+      "dropped": 0,
+      "durationMs": 79480,
+      "finishedAt": 1794348639456,
+      "fixed": 3,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1794348525515",
+      "target": "rio",
+      "toolUses": 16,
+      "totalTokens": 62987
+     },
+     {
+      "agent": "vera",
+      "checked": 4,
+      "date": "2026-11-10",
+      "dropped": 0,
+      "durationMs": 36272,
+      "finishedAt": 1794348717076,
+      "fixed": 2,
+      "items": 4,
+      "model": "opus",
+      "runId": "chk-1794348648175",
+      "target": "fern",
+      "toolUses": 7,
+      "totalTokens": 55524
+     },
+     {
+      "agent": "vera",
+      "checked": 3,
+      "date": "2026-11-10",
+      "dropped": 0,
+      "durationMs": 35330,
+      "finishedAt": 1794348785094,
+      "fixed": 1,
+      "items": 3,
+      "model": "opus",
+      "runId": "chk-1794348717102",
+      "target": "basil",
+      "toolUses": 8,
+      "totalTokens": 54563
+     },
+     {
+      "agent": "vera",
+      "checked": 5,
+      "date": "2026-11-10",
+      "dropped": 0,
+      "durationMs": 59669,
+      "finishedAt": 1794348882823,
+      "fixed": 4,
+      "items": 5,
+      "model": "opus",
+      "runId": "chk-1794348785131",
+      "target": "juno",
+      "toolUses": 12,
+      "totalTokens": 57140
+     },
+     {
+      "agent": "boss",
+      "date": "2026-11-10",
+      "durationMs": 30716,
+      "finishedAt": 1794349021081,
+      "items": 17,
+      "model": "sonnet",
+      "runId": "mgr-1794348897104",
+      "toolUses": 1,
+      "totalTokens": 53846
+     }
+    ]
+   },
+   "issue": {
+    "builtAt": 1794349021081,
+    "date": "2026-11-10",
+    "intro": "Welcome to Tuesday, November 10. Tonight there is free music in Morningside Heights, a 92nd birthday jazz set at Birdland and $2 oysters in the Village. Plus a Diwali party at the Seaport this afternoon.",
+    "model": "sonnet",
+    "notes": "Basil's Mermaid Inn and Dos Caminos picks are happy hour bites, which could overlap the Happy Hours section; Vera's scorecard has no per-item cost, only per-check averages.",
+    "picks": [
+     {
+      "agent": "fern",
+      "item": {
+       "address": "2960 Broadway",
+       "borough": "Manhattan",
+       "condition": "Onstage seating, first come, first served",
+       "confirmedOn": "Miller Theatre event page",
+       "name": "Pop-Up Concert: Hub New Music",
+       "neighborhood": "Morningside Heights",
+       "overview": "Hub New Music plays recent pieces by Christopher Cerrone, Elijah Daniel Smith and Dai Wei. The audience sits on the stage, and each guest gets a free drink.",
+       "price": "Free",
+       "ref": "fern:0",
+       "sourceDate": null,
+       "summary": "Free onstage concert of new chamber music by Hub New Music.",
+       "time": "6pm (doors 5:30pm)",
+       "url": "https://www.millertheatre.com/events/hub-new-music",
+       "venue": "Miller Theatre at Columbia University"
+      },
+      "ref": "fern:0",
+      "section": "Free Events",
+      "why": "Free concert of new chamber music at Miller Theatre, with a free drink for each guest."
+     },
+     {
+      "agent": "juno",
+      "item": {
+       "address": "315 W 44th St",
+       "borough": "Manhattan",
+       "condition": "Ages 10+",
+       "confirmedOn": "Birdland event page for the 9:30pm set",
+       "name": "Houston Person Quintet: 92nd Birthday Celebration",
+       "neighborhood": "Theater District",
+       "overview": "Houston Person and his quintet play a late set billed as a celebration of his 92nd birthday.",
+       "price": "$45.76–$56.06",
+       "ref": "juno:0",
+       "sourceDate": "2026-08-14",
+       "summary": "Jazz: Houston Person leads his quintet for his 92nd birthday",
+       "time": "9:30pm (doors 9pm)",
+       "url": "https://www.birdlandjazz.com/tm-event/houston-person-quintet-92nd-birthday-celebration-2/",
+       "venue": "Birdland Jazz Club"
+      },
+      "ref": "juno:0",
+      "section": "Music",
+      "why": "Houston Person leads his quintet in a late 9:30pm set for his 92nd birthday."
+     },
+     {
+      "agent": "rio",
+      "item": {
+       "address": "89 MacDougal St",
+       "borough": "Manhattan",
+       "condition": "oysters and clams sold by the half dozen",
+       "confirmedOn": "venue happy hour menu page; address and hours from its OpenTable page",
+       "name": "Mermaid Oyster Bar",
+       "neighborhood": "Greenwich Village",
+       "overview": "A casual Greenwich Village seafood spot with a raw bar of East and West Coast oysters and New England-inspired dishes.",
+       "price": "$$",
+       "ref": "rio:0",
+       "sourceDate": null,
+       "summary": "$2 oysters and clams by the half dozen, $8 draft beer, $10 wine, $12 cocktails",
+       "time": "4:30–6pm",
+       "url": "https://www.themermaidnyc.com/menu/happy-hour/",
+       "venue": "Mermaid Oyster Bar"
+      },
+      "ref": "rio:0",
+      "section": "Happy Hours",
+      "why": "Mermaid Oyster Bar sells $2 oysters and clams by the half dozen, 4:30 to 6pm."
+     }
+    ],
+    "removed": [],
+    "runId": "mgr-1794348897104",
+    "sections": [
+     {
+      "agent": "rio",
+      "items": [
+       {
+        "address": "89 MacDougal St",
+        "borough": "Manhattan",
+        "condition": "oysters and clams sold by the half dozen",
+        "confirmedOn": "venue happy hour menu page; address and hours from its OpenTable page",
+        "name": "Mermaid Oyster Bar",
+        "neighborhood": "Greenwich Village",
+        "overview": "A casual Greenwich Village seafood spot with a raw bar of East and West Coast oysters and New England-inspired dishes.",
+        "price": "$$",
+        "ref": "rio:0",
+        "sourceDate": null,
+        "summary": "$2 oysters and clams by the half dozen, $8 draft beer, $10 wine, $12 cocktails",
+        "time": "4:30–6pm",
+        "url": "https://www.themermaidnyc.com/menu/happy-hour/",
+        "venue": "Mermaid Oyster Bar"
+       },
+       {
+        "address": "259 Vesey St",
+        "borough": "Manhattan",
+        "condition": "bar area only",
+        "confirmedOn": "venue homepage happy hour and hours sections",
+        "name": "El Vez",
+        "neighborhood": "Battery Park City",
+        "overview": "A Mexican restaurant from Starr Restaurants with a burrito bar at lunch, dinner service and weekend brunch.",
+        "price": "$$",
+        "ref": "rio:1",
+        "sourceDate": null,
+        "summary": "$7 El Vez Solid Gold, $10 beer and tequila shot, $11 wine",
+        "time": "4–7pm",
+        "url": "https://elveznyc.com",
+        "venue": "El Vez"
+       },
+       {
+        "address": "145 W 53rd St",
+        "borough": "Manhattan",
+        "condition": "bar only",
+        "confirmedOn": "venue menus page (Green Hour section); hours on venue location page",
+        "name": "La Grande Boucherie",
+        "neighborhood": "Midtown",
+        "overview": "A large Midtown brasserie styled after Paris, with Art Nouveau design and a skylit, heated outdoor gallery.",
+        "price": "$$$",
+        "ref": "rio:2",
+        "sourceDate": null,
+        "summary": "$10 lager, $14 absinthe, $15 wine and cocktails, $3 oysters",
+        "time": "2–7pm",
+        "url": "https://www.boucherieus.com/la-grande-boucherie-menus/",
+        "venue": "La Grande Boucherie"
+       },
+       {
+        "address": "434 7th Ave",
+        "borough": "Brooklyn",
+        "condition": null,
+        "confirmedOn": "venue happy hour menu (Park Slope); address and hours from OpenTable",
+        "name": "Fonda",
+        "neighborhood": "Park Slope",
+        "overview": "A Mexican restaurant serving contemporary urban Mexican food and cocktails in a relaxed setting.",
+        "price": "$$",
+        "ref": "rio:3",
+        "sourceDate": null,
+        "summary": "$7 beer, $8 wine, $9 sangria, $11 classic margarita, $12 botanas",
+        "time": "4–6pm",
+        "url": "https://fondarestaurant.com/menus/#happy",
+        "venue": "Fonda"
+       },
+       {
+        "address": "29-12 23rd Ave",
+        "borough": "Queens",
+        "condition": null,
+        "confirmedOn": "venue drinks menu ($10 After 10); Tuesday close time on venue homepage",
+        "name": "The Bonnie",
+        "neighborhood": "Astoria",
+        "overview": "An Astoria gastropub serving cocktails and upscale pub fare, with outdoor seating and weekend brunch.",
+        "price": "$$",
+        "ref": "rio:4",
+        "sourceDate": null,
+        "summary": "$10 espresso martini, spicy margarita or beer and a shot",
+        "time": "10pm–12am",
+        "url": "https://www.thebonnie.com/menus",
+        "venue": "The Bonnie"
+       }
+      ],
+      "name": "Rio",
+      "section": "Happy Hours",
+      "state": "checked"
+     },
+     {
+      "agent": "fern",
+      "items": [
+       {
+        "address": "2960 Broadway",
+        "borough": "Manhattan",
+        "condition": "Onstage seating, first come, first served",
+        "confirmedOn": "Miller Theatre event page",
+        "name": "Pop-Up Concert: Hub New Music",
+        "neighborhood": "Morningside Heights",
+        "overview": "Hub New Music plays recent pieces by Christopher Cerrone, Elijah Daniel Smith and Dai Wei. The audience sits on the stage, and each guest gets a free drink.",
+        "price": "Free",
+        "ref": "fern:0",
+        "sourceDate": null,
+        "summary": "Free onstage concert of new chamber music by Hub New Music.",
+        "time": "6pm (doors 5:30pm)",
+        "url": "https://www.millertheatre.com/events/hub-new-music",
+        "venue": "Miller Theatre at Columbia University"
+       },
+       {
+        "address": "130 Claremont Ave",
+        "borough": "Manhattan",
+        "condition": "No tickets required",
+        "confirmedOn": "MSM performance page",
+        "name": "Camerata Nova Wind Ensemble",
+        "neighborhood": "Morningside Heights",
+        "overview": "Manhattan School of Music's wind ensemble, led by Kevin Fitzgerald, plays Stravinsky's Symphonies of Wind Instruments, part of a Strauss wind symphony, and pieces by Barry and Lang.",
+        "price": "Free",
+        "ref": "fern:1",
+        "sourceDate": null,
+        "summary": "MSM wind ensemble plays Stravinsky, Strauss, Barry and Lang.",
+        "time": "7:30pm",
+        "url": "https://www.msmnyc.edu/performances/camerata-nova-wind-ensemble-11-10-2026/",
+        "venue": "Manhattan School of Music, Ades Performance Space"
+       },
+       {
+        "address": "213 Water St",
+        "borough": "Manhattan",
+        "condition": "Preregistration encouraged; walk-ups as space allows",
+        "confirmedOn": "Seaport Museum Diwali event page",
+        "name": "Diwali Celebration at the Seaport Museum",
+        "neighborhood": "South Street Seaport",
+        "overview": "Decorate a diya-style candle and float it, make flower and sand rangoli, get henna, see a puppet storytime and join a 5pm dance workshop.",
+        "price": "Free",
+        "ref": "fern:2",
+        "sourceDate": "2026-11-09",
+        "summary": "All-ages Diwali party with diya floating, rangoli, henna and dance.",
+        "time": "4–6pm",
+        "url": "https://southstreetseaportmuseum.org/diwali",
+        "venue": "Seaport Museum"
+       },
+       {
+        "address": "7 E 7th St",
+        "borough": "Manhattan",
+        "condition": "Free registration required; entry first come, first served",
+        "confirmedOn": "Cooper Union's Eventbrite event page",
+        "name": "Phil Taylor with Stanley Wolukau-Wanambwa",
+        "neighborhood": "East Village",
+        "overview": "Artist and writer Stanley Wolukau-Wanambwa talks with George Eastman Museum curator Phil Taylor about how order shapes his work as an artist and a critic. In Room 215.",
+        "price": "Free",
+        "ref": "fern:3",
+        "sourceDate": null,
+        "summary": "Talk with artist and writer Stanley Wolukau-Wanambwa, Cooper Union's Fall 2026 Wolf Chair.",
+        "time": "7–8:30pm",
+        "url": "https://www.eventbrite.com/e/phil-taylor-in-conversation-with-stanley-wolukau-wanambwa-tickets-2003090020172",
+        "venue": "The Cooper Union, Foundation Building"
+       }
+      ],
+      "name": "Fern",
+      "section": "Free Events",
+      "state": "checked"
+     },
+     {
+      "agent": "basil",
+      "items": [
+       {
+        "address": "335 Columbus Ave",
+        "borough": "Manhattan",
+        "condition": "oysters and clams minimum of 6",
+        "confirmedOn": "Own menu page lists Tue–Sun 4:30–6pm HH; address on own homepage",
+        "name": "The Mermaid Inn Upper West Side",
+        "neighborhood": "Upper West Side",
+        "overview": "A seafood restaurant. Its happy hour menu has oysters, clams, clam chowder, fish tacos, calamari and shrimp sliders.",
+        "price": "$",
+        "ref": "basil:0",
+        "sourceDate": null,
+        "summary": "Happy hour bites: $2 oysters and clams, $4 mini fish tacos, $4 chowder",
+        "time": "4:30–6pm",
+        "url": "https://themermaidnyc.com/the-mermaid-inn-upper-west-side-menus",
+        "venue": "The Mermaid Inn Upper West Side"
+       },
+       {
+        "address": "35-03 Broadway",
+        "borough": "Queens",
+        "condition": "dine-in only",
+        "confirmedOn": "Own OpenTable listing (own site shows no price); Tue hours from it",
+        "name": "Ruta Oaxaca Astoria",
+        "neighborhood": "Astoria",
+        "overview": "A Mexican restaurant focused on Oaxacan cooking, with moles, tacos, tequila and mezcal.",
+        "price": "$",
+        "ref": "basil:1",
+        "sourceDate": null,
+        "summary": "Taco Tuesday: every taco entrée is $14",
+        "time": "11am–10pm",
+        "url": "https://opentable.com/r/ruta-oaxaca-astoria-queens",
+        "venue": "Ruta Oaxaca Astoria"
+       },
+       {
+        "address": "480 Lexington Ave",
+        "borough": "Manhattan",
+        "condition": "bar and lounge only",
+        "confirmedOn": "Own location page: HH Mon–Fri 3–6pm; open Tue 11am–9pm",
+        "name": "Dos Caminos Lexington",
+        "neighborhood": "Midtown East",
+        "overview": "A Mexican restaurant. Its bar happy hour has small plates like guacamole, queso fundido and chicken taquitos.",
+        "price": "$",
+        "ref": "basil:2",
+        "sourceDate": null,
+        "summary": "Weekday happy hour: $8 queso fundido, guacamole, taquitos or Tex Mex queso",
+        "time": "3–6pm",
+        "url": "https://www.doscaminos.com/location/dos-caminos-lexington/",
+        "venue": "Dos Caminos Lexington"
+       }
+      ],
+      "name": "Basil",
+      "section": "Food",
+      "state": "checked"
+     },
+     {
+      "agent": "juno",
+      "items": [
+       {
+        "address": "315 W 44th St",
+        "borough": "Manhattan",
+        "condition": "Ages 10+",
+        "confirmedOn": "Birdland event page for the 9:30pm set",
+        "name": "Houston Person Quintet: 92nd Birthday Celebration",
+        "neighborhood": "Theater District",
+        "overview": "Houston Person and his quintet play a late set billed as a celebration of his 92nd birthday.",
+        "price": "$45.76–$56.06",
+        "ref": "juno:0",
+        "sourceDate": "2026-08-14",
+        "summary": "Jazz: Houston Person leads his quintet for his 92nd birthday",
+        "time": "9:30pm (doors 9pm)",
+        "url": "https://www.birdlandjazz.com/tm-event/houston-person-quintet-92nd-birthday-celebration-2/",
+        "venue": "Birdland Jazz Club"
+       },
+       {
+        "address": "Broadway at 60th St",
+        "borough": "Manhattan",
+        "condition": "$25 food or drink minimum per person",
+        "confirmedOn": "Jazz at Lincoln Center ticketing page for the show",
+        "name": "Jon Gordon Nonet",
+        "neighborhood": "Columbus Circle",
+        "overview": "Jon Gordon's nine-piece band plays 'Michel,' a new Chamber Music America commission inspired by a friend's family escaping Nazi Germany in the late 1930s.",
+        "price": "$60 ($55 ticket + $5 fees); $30 student with valid ID",
+        "ref": "juno:1",
+        "sourceDate": null,
+        "summary": "Jazz nonet led by Jon Gordon playing a new commissioned work",
+        "time": "7pm & 9pm",
+        "url": "https://ticketing.jazz.org/21701/",
+        "venue": "Dizzy's Club"
+       },
+       {
+        "address": "82 W 3rd St",
+        "borough": "Manhattan",
+        "condition": "Cover paid at the door",
+        "confirmedOn": "Zinc Bar event page",
+        "name": "Tsutomu Nakai",
+        "neighborhood": "Greenwich Village",
+        "overview": "New York jazz guitarist Tsutomu Nakai, mentored by Gene Bertoncini, plays with Toru Dodo on piano, Paul Sikivie on bass and Dwayne Cook Broadnax on drums.",
+        "price": "$35",
+        "ref": "juno:2",
+        "sourceDate": "2026-08-27",
+        "summary": "Jazz guitar: Tsutomu Nakai with piano, bass and drums",
+        "time": "7pm & 8:30pm",
+        "url": "https://www.zincbar.com/event/tsutomu-nakai-7/",
+        "venue": "Zinc Bar"
+       },
+       {
+        "address": "158 Bleecker St",
+        "borough": "Manhattan",
+        "condition": null,
+        "confirmedOn": "LPR event page; address from LPR location page",
+        "name": "Bedouine",
+        "neighborhood": "Greenwich Village",
+        "overview": "Bedouine is singer Azniv Korkejian. Her new album, Neon Summer Skin, moves from folk toward fuller, orchestral arrangements. All ages.",
+        "price": "$30 advance, $35 day of show",
+        "ref": "juno:3",
+        "sourceDate": "2026-10-13",
+        "summary": "Folk and dream pop: Bedouine, with Steady Holiday opening",
+        "time": "7:30pm (doors 6:30pm)",
+        "url": "https://lpr.com/lpr_events/bedouine26nyc/",
+        "venue": "LPR (Le Poisson Rouge)"
+       },
+       {
+        "address": "262 Starr St",
+        "borough": "Brooklyn",
+        "condition": "21+; government photo ID required (NYC ID not accepted)",
+        "confirmedOn": "LPR Presents event page; address from Xanadu's own site",
+        "name": "Six60",
+        "neighborhood": "Bushwick",
+        "overview": "Six60 blends soul, rock, dubstep and drum and bass, with hard-rocking guitar and heavy bass.",
+        "price": "$25 advance, $30 day of show",
+        "ref": "juno:4",
+        "sourceDate": "2026-10-22",
+        "summary": "Soul-rock band Six60, with The Hopeless Romantics opening",
+        "time": "8pm (doors 7pm)",
+        "url": "https://lpr.com/lpr_events/six6026nyc/",
+        "venue": "Xanadu"
+       }
+      ],
+      "name": "Juno",
+      "section": "Music",
+      "state": "checked"
+     }
+    ]
+   },
+   "results-basil": {
+    "agent": "basil",
+    "date": "2026-11-10",
+    "finishedAt": 1794348485036,
+    "items": [
+     {
+      "address": "335 Columbus Ave",
+      "borough": "Manhattan",
+      "condition": "oysters and clams minimum of 6",
+      "confirmedOn": "Own menu page lists Tue–Sun 4:30–6pm HH; address on own homepage",
+      "name": "The Mermaid Inn Upper West Side",
+      "neighborhood": "Upper West Side",
+      "overview": "A seafood restaurant. Its happy hour menu has oysters, clams, clam chowder, fish tacos, calamari and shrimp sliders.",
+      "price": "$",
+      "sourceDate": null,
+      "summary": "Happy hour bites: $2 oysters and clams, $4 mini fish tacos, $4 chowder",
+      "time": "4:30–6pm",
+      "url": "https://themermaidnyc.com/the-mermaid-inn-upper-west-side-menus",
+      "venue": "The Mermaid Inn Upper West Side"
+     },
+     {
+      "address": "35-03 Broadway",
+      "borough": "Queens",
+      "condition": "dine-in only",
+      "confirmedOn": "Own OpenTable listing (own site shows no price); Tue hours from it",
+      "name": "Ruta Oaxaca Astoria",
+      "neighborhood": "Astoria",
+      "overview": "A Mexican restaurant focused on Oaxacan cooking, with moles, tacos, tequila and mezcal.",
+      "price": "$",
+      "sourceDate": null,
+      "summary": "Taco Tuesday: every taco entrée is $14",
+      "time": "11am–10pm (all day Tuesday)",
+      "url": "https://opentable.com/r/ruta-oaxaca-astoria-queens",
+      "venue": "Ruta Oaxaca Astoria"
+     },
+     {
+      "address": "480 Lexington Ave",
+      "borough": "Manhattan",
+      "condition": "bar and lounge only",
+      "confirmedOn": "Own location page: HH Mon–Fri 3–6pm; open Tue 11am–9pm",
+      "name": "Dos Caminos Lexington",
+      "neighborhood": "Midtown East",
+      "overview": "A Mexican restaurant. Its bar happy hour has small plates like guacamole, queso fundido and chicken taquitos.",
+      "price": "$",
+      "sourceDate": null,
+      "summary": "Weekday happy hour: $8 queso fundido, guacamole, taquitos or Tex Mex queso",
+      "time": "3–6pm",
+      "url": "https://www.doscaminos.com/location/dos-caminos-lexington/",
+      "venue": "Dos Caminos Lexington"
+     }
+    ],
+    "notes": "Only 3 specials confirmed, all Mexican or seafood, and no Tuesday food event passed the checks; Mermaid Inn and Dos Caminos are happy hours where food is part of the deal, so they may overlap with Rio's list.",
+    "runId": "run-1794347812301",
+    "skipped": [
+     {
+      "name": "Street Taco (Roll-the-Dice Tuesday)",
+      "reason": "Own pages give no price for the Tuesday deal; happy-hour page is a 'spring' post with no date."
+     },
+     {
+      "name": "Taste America: New York (James Beard)",
+      "reason": "Event was February 24, 2026, not November 10."
+     },
+     {
+      "name": "Brooklyn Borough Hall Greenmarket (Tuesday)",
+      "reason": "Page gives only an intersection, no street address, and does not state entry is free."
+     },
+     {
+      "name": "Roxy Bar oyster happy hour",
+      "reason": "Own page mentions specially priced oysters but gives no prices."
+     },
+     {
+      "name": "Off the Hook Raw Bar & Grill",
+      "reason": "OpenTable hours skip Tuesday (likely closed); own site could not be opened."
+     },
+     {
+      "name": "Ruta Oaxaca Brooklyn",
+      "reason": "No Tuesday food special listed; booking offline and a review reports it closed."
+     },
+     {
+      "name": "The Mermaid Inn Chelsea",
+      "reason": "Menu page gives happy hour times but not which days."
+     },
+     {
+      "name": "Great Chefs Table / Chama Mama supper club",
+      "reason": "Wrong dates (Nov 18 and Dec 16, 2026)."
+     }
+    ],
+    "stats": {
+     "durationMs": 317471,
+     "items": 3,
+     "model": "opus",
+     "toolUses": 74,
+     "totalTokens": 110650
+    }
+   },
+   "results-fern": {
+    "agent": "fern",
+    "date": "2026-11-10",
+    "finishedAt": 1794348472412,
+    "items": [
+     {
+      "address": "2960 Broadway",
+      "borough": "Manhattan",
+      "condition": "Onstage seating, first come, first served",
+      "confirmedOn": "Miller Theatre event page",
+      "name": "Pop-Up Concert: Hub New Music",
+      "neighborhood": "Morningside Heights",
+      "overview": "Hub New Music plays recent pieces by Christopher Cerrone, Elijah Daniel Smith and Dai Wei. The audience sits on the stage, and each guest gets a free drink.",
+      "price": "Free",
+      "sourceDate": null,
+      "summary": "Free onstage concert of new chamber music by Hub New Music.",
+      "time": "6pm (doors 5:30pm)",
+      "url": "https://www.millertheatre.com/events/hub-new-music",
+      "venue": "Miller Theatre at Columbia University"
+     },
+     {
+      "address": "130 Claremont Ave",
+      "borough": "Manhattan",
+      "condition": "No tickets required",
+      "confirmedOn": "MSM performance page",
+      "name": "Camerata Nova Wind Ensemble",
+      "neighborhood": "Morningside Heights",
+      "overview": "Manhattan School of Music's wind ensemble, led by Kevin Fitzgerald, plays Stravinsky's Symphonies of Wind Instruments, part of a Strauss wind symphony, and pieces by Barry and Lang.",
+      "price": "Free",
+      "sourceDate": null,
+      "summary": "Student wind ensemble plays Stravinsky, Strauss and new works.",
+      "time": "7:30pm",
+      "url": "https://www.msmnyc.edu/performances/camerata-nova-wind-ensemble-11-10-2026/",
+      "venue": "Manhattan School of Music, Ades Performance Space"
+     },
+     {
+      "address": "213 Water St",
+      "borough": "Manhattan",
+      "condition": "Preregistration encouraged; walk-ups as space allows",
+      "confirmedOn": "Seaport Museum Diwali event page",
+      "name": "Diwali Celebration at the Seaport Museum",
+      "neighborhood": "South Street Seaport",
+      "overview": "Decorate a diya-style candle and float it, make flower and sand rangoli, get henna, see a puppet storytime and join a 5pm dance workshop.",
+      "price": "Free",
+      "sourceDate": "2026-11-09",
+      "summary": "All-ages Diwali party with diya floating, rangoli, henna and dance.",
+      "time": "4–6pm",
+      "url": "https://southstreetseaportmuseum.org/diwali",
+      "venue": "Seaport Museum"
+     },
+     {
+      "address": "7 E 7th St",
+      "borough": "Manhattan",
+      "condition": "Free registration required; seating first come, first served",
+      "confirmedOn": "Cooper Union's Eventbrite event page",
+      "name": "Phil Taylor with Stanley Wolukau-Wanambwa",
+      "neighborhood": "East Village",
+      "overview": "Artist and writer Stanley Wolukau-Wanambwa talks with George Eastman Museum curator Phil Taylor about how order shapes his work as an artist and a critic. In Room 215.",
+      "price": "Free",
+      "sourceDate": null,
+      "summary": "Talk with photographer and critic Stanley Wolukau-Wanambwa, Cooper Union's Wolf Chair.",
+      "time": "7–8:30pm",
+      "url": "https://www.eventbrite.com/e/phil-taylor-in-conversation-with-stanley-wolukau-wanambwa-tickets-2003090020172",
+      "venue": "The Cooper Union, Foundation Building"
+     }
+    ],
+    "notes": "Only 4 confirmed, all in Manhattan; Brooklyn, Queens and Bronx leads either showed no price or were for other dates (Bronx Museum is closed Tuesdays).",
+    "runId": "run-1794347812300",
+    "skipped": [
+     {
+      "name": "Before New York: Eric Sanderson with Michael Kimmelman (NYPL)",
+      "reason": "In-person tickets sold out; standby only"
+     },
+     {
+      "name": "Impressive Textiles lecture (Grolier Club)",
+      "reason": "Sold out"
+     },
+     {
+      "name": "Priyanka Mattoo with Jessica Grose (Book Club Bar)",
+      "reason": "Event page shows no price"
+     },
+     {
+      "name": "James Cahill: The Beverly Hills Housewife (Rizzoli)",
+      "reason": "Event page shows no price"
+     },
+     {
+      "name": "Free Bachata Night at Pig Beach (Astoria)",
+      "reason": "One-drink minimum"
+     },
+     {
+      "name": "i3 Lecture: Emma Rose Milligan (SVA)",
+      "reason": "Event page shows no price"
+     },
+     {
+      "name": "Reposo y Recuerdo ofrenda (Green-Wood Cemetery)",
+      "reason": "Page shows no price"
+     },
+     {
+      "name": "Bach at Noon (Grace Church)",
+      "reason": "Nov 10 link opens a Nov 17 page; no price shown"
+     }
+    ],
+    "stats": {
+     "durationMs": 381761,
+     "items": 4,
+     "model": "opus",
+     "toolUses": 99,
+     "totalTokens": 130127
+    }
+   },
+   "results-juno": {
+    "agent": "juno",
+    "date": "2026-11-10",
+    "finishedAt": 1794348498674,
+    "items": [
+     {
+      "address": "315 W 44th St",
+      "borough": "Manhattan",
+      "condition": "$20 food or drink minimum per person per set; ages 10+",
+      "confirmedOn": "Birdland event page for the 9:30pm set",
+      "name": "Houston Person Quintet: 92nd Birthday Celebration",
+      "neighborhood": "Theater District",
+      "overview": "Houston Person and his quintet play a late set billed as a celebration of his 92nd birthday.",
+      "price": "$45.76–$56.06",
+      "sourceDate": "2026-08-14",
+      "summary": "Jazz: Houston Person leads his quintet for his 92nd birthday",
+      "time": "9:30pm (doors 9pm)",
+      "url": "https://www.birdlandjazz.com/tm-event/houston-person-quintet-92nd-birthday-celebration-2/",
+      "venue": "Birdland Jazz Club"
+     },
+     {
+      "address": "Broadway at 60th St",
+      "borough": "Manhattan",
+      "condition": "$25 food or drink minimum per person",
+      "confirmedOn": "Jazz at Lincoln Center ticketing page for the show",
+      "name": "Jon Gordon Nonet",
+      "neighborhood": "Columbus Circle",
+      "overview": "Jon Gordon's nine-piece band plays 'Michel,' a new Chamber Music America commission inspired by a friend's family escaping Nazi Germany in the late 1930s.",
+      "price": "$60 ($55 ticket + $5 fees); $30 student with valid ID",
+      "sourceDate": null,
+      "summary": "Jazz nonet led by Jon Gordon playing a new commissioned suite",
+      "time": "7pm & 9pm",
+      "url": "https://ticketing.jazz.org/21701/",
+      "venue": "Dizzy's Club"
+     },
+     {
+      "address": "82 W 3rd St",
+      "borough": "Manhattan",
+      "condition": "Cover paid at the door",
+      "confirmedOn": "Zinc Bar event page",
+      "name": "Tsutomu Nakai",
+      "neighborhood": "Greenwich Village",
+      "overview": "New York jazz guitarist Tsutomu Nakai, mentored by Gene Bertoncini, plays with Toru Dodo on piano, Paul Sikivie on bass and Dwayne Cook Broadnax on drums.",
+      "price": "$35",
+      "sourceDate": "2026-08-27",
+      "summary": "Jazz guitar: Tsutomu Nakai with piano, bass and drums",
+      "time": "7pm & 8:30pm",
+      "url": "https://www.zincbar.com/event/tsutomu-nakai-7/",
+      "venue": "Zinc Bar"
+     },
+     {
+      "address": "158 Bleecker St",
+      "borough": "Manhattan",
+      "condition": null,
+      "confirmedOn": "LPR event page; address from LPR location page",
+      "name": "Bedouine",
+      "neighborhood": "Greenwich Village",
+      "overview": "Bedouine is singer Azniv Korkejian, known for gentle fingerpicked folk songs. She is touring her new album, Neon Summer Skin. All ages.",
+      "price": "$30 advance, $35 day of show",
+      "sourceDate": "2026-10-13",
+      "summary": "Folk and dream pop: Bedouine, with Steady Holiday opening",
+      "time": "7:30pm (doors 6:30pm)",
+      "url": "https://lpr.com/lpr_events/bedouine26nyc/",
+      "venue": "LPR (Le Poisson Rouge)"
+     },
+     {
+      "address": "262 Starr St",
+      "borough": "Brooklyn",
+      "condition": "21+; government photo ID required (NYC ID not accepted)",
+      "confirmedOn": "LPR Presents event page; address from Xanadu's own site",
+      "name": "Six60",
+      "neighborhood": "Bushwick",
+      "overview": "Six60 is a band that mixes soul and rock with dubstep and drum and bass, with long jams and big melodies.",
+      "price": "$25 advance, $30 day of show",
+      "sourceDate": "2026-10-22",
+      "summary": "Soul-rock band Six60, with The Hopeless Romantics opening",
+      "time": "8pm (doors 7pm)",
+      "url": "https://lpr.com/lpr_events/six6026nyc/",
+      "venue": "Xanadu"
+     }
+    ],
+    "notes": "Tuesday was thin outside Manhattan: 4 of 5 shows are in Manhattan and 3 are jazz. A 6th option, Vince Giordano and the Nighthawks (Birdland Theater, 5:30pm and 8:30pm, $24.91–$45.76), checked out but was left off because it shares a venue with Houston Person.",
+    "runId": "run-1794347812302",
+    "skipped": [
+     {
+      "name": "Vic Mensa with Live Band (Blue Note)",
+      "reason": "Event page lists set times and a $20 minimum but no ticket price"
+     },
+     {
+      "name": "Tyshawn Sorey / Aaron Diehl / Harish Raghavan (Village Vanguard)",
+      "reason": "Ticket page would not load; no set times or cover could be confirmed"
+     },
+     {
+      "name": "Robert Edwards Quintet (Smalls)",
+      "reason": "Event page shows no price and no venue street address"
+     },
+     {
+      "name": "Carolyn Leonhart Trio (Mezzrow)",
+      "reason": "No price shown; page says no more reservations for that seating"
+     },
+     {
+      "name": "Oratorio Society of New York (Carnegie Hall)",
+      "reason": "Event page shows no ticket price or program"
+     },
+     {
+      "name": "Madra Salach (Baby's All Right)",
+      "reason": "Tickets unavailable, waitlist only (sold out); no price shown"
+     },
+     {
+      "name": "Orville Peck (Brooklyn Paramount)",
+      "reason": "Ticketmaster page would not load; Live Nation page shows no price"
+     },
+     {
+      "name": "The Afghan Whigs (Warsaw)",
+      "reason": "Listed elsewhere for Nov 10 but not on Warsaw's own calendar; sources disagree"
+     }
+    ],
+    "stats": {
+     "durationMs": 503373,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 118,
+     "totalTokens": 141708
+    }
+   },
+   "results-rio": {
+    "agent": "rio",
+    "date": "2026-11-10",
+    "finishedAt": 1794348453765,
+    "items": [
+     {
+      "address": "89 MacDougal St",
+      "borough": "Manhattan",
+      "condition": "oysters and clams sold by the half dozen",
+      "confirmedOn": "venue happy hour menu page; address and hours from its OpenTable page",
+      "name": "Mermaid Oyster Bar",
+      "neighborhood": "Greenwich Village",
+      "overview": "An upscale-casual seafood restaurant with a raw bar, known for oysters, plus seafood plates, cocktails, wine and beer.",
+      "price": "$$",
+      "sourceDate": null,
+      "summary": "$2 oysters and clams by the half dozen, $8 draft beer, $10 wine, $12 cocktails",
+      "time": "4:30–6pm",
+      "url": "https://www.themermaidnyc.com/menu/happy-hour/",
+      "venue": "Mermaid Oyster Bar"
+     },
+     {
+      "address": "259 Vesey St",
+      "borough": "Manhattan",
+      "condition": "bar area only",
+      "confirmedOn": "venue homepage happy hour and hours sections",
+      "name": "El Vez",
+      "neighborhood": "Battery Park City",
+      "overview": "A Mexican restaurant from Starr Restaurants with a burrito bar at lunch, dinner service and weekend brunch.",
+      "price": "$$",
+      "sourceDate": null,
+      "summary": "$7 El Vez Solid Gold, $10 beer and tequila shot, $11 wine",
+      "time": "4–7pm",
+      "url": "https://elveznyc.com",
+      "venue": "El Vez"
+     },
+     {
+      "address": "145 W 53rd St",
+      "borough": "Manhattan",
+      "condition": "bar only",
+      "confirmedOn": "venue menus page (Green Hour section); hours on venue location page",
+      "name": "La Grande Boucherie",
+      "neighborhood": "Midtown",
+      "overview": "A large Midtown brasserie styled after Paris, with Art Nouveau design and a skylit, heated outdoor gallery.",
+      "price": "$$$",
+      "sourceDate": null,
+      "summary": "$10 lager, $14 absinthe, $15 wine and cocktails, $3 oysters",
+      "time": "2–7pm",
+      "url": "https://www.boucherieus.com/la-grande-boucherie-menus/",
+      "venue": "La Grande Boucherie"
+     },
+     {
+      "address": "434 7th Ave",
+      "borough": "Brooklyn",
+      "condition": null,
+      "confirmedOn": "venue happy hour menu (Park Slope); address and hours from OpenTable",
+      "name": "Fonda",
+      "neighborhood": "Park Slope",
+      "overview": "A Mexican restaurant serving contemporary, authentic Mexican food in a relaxed, fun setting.",
+      "price": "$$",
+      "sourceDate": null,
+      "summary": "$7 beer, $8 wine, $9 sangria, $11 margaritas, $12 botanas",
+      "time": "4–6pm",
+      "url": "https://fondarestaurant.com/menus/#happy",
+      "venue": "Fonda"
+     },
+     {
+      "address": "29-12 23rd Ave",
+      "borough": "Queens",
+      "condition": null,
+      "confirmedOn": "venue drinks menu ($10 After 10); Tuesday close time on venue homepage",
+      "name": "The Bonnie",
+      "neighborhood": "Astoria",
+      "overview": "A casual American neighborhood bar and restaurant with a seasonal dinner menu, weekend brunch and craft cocktails.",
+      "price": "$$",
+      "sourceDate": null,
+      "summary": "$10 espresso martini, spicy margarita or beer and a shot",
+      "time": "10pm–12am",
+      "url": "https://www.thebonnie.com/menus",
+      "venue": "The Bonnie"
+     }
+    ],
+    "notes": "The Bonnie's 4–7pm happy hour only says $2 off select drinks with no prices, so I listed its late $10 After 10 deal instead.",
+    "runId": "run-1794347812299",
+    "skipped": [
+     {
+      "name": "Grand Army",
+      "reason": "Venue site lists happy hour times but no deal prices"
+     },
+     {
+      "name": "Cull & Pistol",
+      "reason": "Venue says oysters half price with no exact price and lists no drink prices"
+     },
+     {
+      "name": "Ruta Oaxaca (Astoria)",
+      "reason": "Venue specials page doesn't name a location and disagrees with OpenTable on time and draft price"
+     },
+     {
+      "name": "Maison Premiere",
+      "reason": "Venue site says oyster happy hour is not currently offered"
+     },
+     {
+      "name": "The Paris Cafe",
+      "reason": "Posted hours do not include Tuesday; no happy hour prices"
+     },
+     {
+      "name": "Beckett's",
+      "reason": "Venue site gives happy hour times but no prices"
+     },
+     {
+      "name": "The Alderman",
+      "reason": "Venue site and deals page show no happy hour prices"
+     },
+     {
+      "name": "Union Hall",
+      "reason": "Venue info page doesn't mention a happy hour"
+     }
+    ],
+    "stats": {
+     "durationMs": 457485,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 70,
+     "totalTokens": 106787
+    }
+   },
+   "review": {
+    "builtAt": 1794349021081,
+    "date": "2026-11-10",
+    "model": "sonnet",
+    "notes": "Basil's Mermaid Inn and Dos Caminos picks are happy hour bites, which could overlap the Happy Hours section; Vera's scorecard has no per-item cost, only per-check averages.",
+    "runId": "mgr-1794348897104",
+    "scorecard": [
+     {
+      "agent": "rio",
+      "checked": 35,
+      "drop": 0,
+      "dropRate": 0,
+      "fix": 17,
+      "fixRate": 49,
+      "name": "Rio",
+      "ok": 18,
+      "passRate": 100,
+      "runs": 7,
+      "section": "Happy Hours",
+      "tokensPerPassed": 20779,
+      "topIssues": [
+       "Venue pages don't mention the Mermaid Inn team or small plates.",
+       "Venue pages don't mention New England-style rolls or a raw bar.",
+       "Venue page mentions bridge and skyline views, not the East River.",
+       "Venue site talks up frozen margaritas and tacos, not cocktails.",
+       "Site says drinks since 2008 but doesn't mention food.",
+       "No time is listed for Martini Monday, and the homepage says specials are being updated. The antique bar and disco ball come from Google reviews, not Mary's own pages."
+      ]
+     },
+     {
+      "agent": "fern",
+      "checked": 30,
+      "drop": 0,
+      "dropRate": 0,
+      "fix": 11,
+      "fixRate": 37,
+      "name": "Fern",
+      "ok": 19,
+      "passRate": 100,
+      "runs": 7,
+      "section": "Free Events",
+      "tokensPerPassed": 27219,
+      "topIssues": [
+       "Page says Eventbrite registration is required, not just offered.",
+       "The exhibit is about the library and the young democracy, not books in early America.",
+       "Page doesn't call the show a retrospective; it says only exhibition.",
+       "Pages don't call the Woolfalk show new or say teens made the collection show.",
+       "Page doesn't mention Central Park landscapes or call her a Central Park historian.",
+       "Page doesn't say 'including its exhibitions'; entrance is toward E 166th St."
+      ]
+     },
+     {
+      "agent": "basil",
+      "checked": 29,
+      "drop": 1,
+      "dropRate": 3,
+      "fix": 12,
+      "fixRate": 41,
+      "name": "Basil",
+      "ok": 16,
+      "passRate": 97,
+      "runs": 7,
+      "section": "Food",
+      "tokensPerPassed": 29210,
+      "topIssues": [
+       "Page says wine or beverage pairings come with the dinner. It never says they cost extra.",
+       "Overview says 'known for' mussels, but the site never says that.",
+       "Site calls it American food; it never says Italian-leaning.",
+       "Site never says it opened in 2013, and the OpenTable hours were not confirmed on its own pages.",
+       "Page doesn't say dinner is served nightly; it calls itself a Mediterranean-inspired steakhouse.",
+       "Page doesn't mention South Slope or chilled seafood; it describes itself as a place for dinner and drinks."
+      ]
+     },
+     {
+      "agent": "juno",
+      "checked": 32,
+      "drop": 0,
+      "dropRate": 0,
+      "fix": 13,
+      "fixRate": 41,
+      "name": "Juno",
+      "ok": 19,
+      "passRate": 100,
+      "runs": 7,
+      "section": "Music",
+      "tokensPerPassed": 21172,
+      "topIssues": [
+       "Page gives the address as Frederick P. Rose Hall, Broadway at 60th Street, not 10 Columbus Circle.",
+       "Page doesn't call this quartet groovy, experimental or young; the experimental project was his May show.",
+       "Page doesn't say Broadway performers drop in, only a Broadway-flavored show with show-biz guests.",
+       "Matt Munisteri is this week's guest, so there is no extra guest beyond him.",
+       "Page names no quintet and no singer Tamieyah Johnson.",
+       "Page says weekly guest artists, not always guitarists; upcoming guests include a trumpeter."
+      ]
+     },
+     {
+      "agent": "vera",
+      "avgDurationMs": 49085,
+      "avgTokens": 56599,
+      "checks": 7
+     }
+    ],
+    "summary": "All 20 items passed Vera, but 11 of them needed a fix, mostly because overviews add details the venue pages do not say. Rio and Juno need the most help (Juno had 4 of 5 fixed today, Rio 3 of 5). The most useful change next is one shared rule for all researchers: write overviews only from words on the cited page.",
+    "team": [
+     {
+      "agent": "rio",
+      "bugs": [
+       {
+        "evidence": "Today: Mermaid Oyster Bar called 'upscale-casual' but OpenTable says casual dining; The Bonnie's dinner menu not on the site. Past issues: 'New England-style rolls', 'East River' views.",
+        "fix": "Build each overview only from phrases on the venue's own page; if a word is not on the page, leave it out.",
+        "problem": "Overviews add descriptions the venue page does not say."
+       },
+       {
+        "evidence": "Past notes: no time listed for Martini Monday and homepage says specials are being updated; some details came from Google reviews.",
+        "fix": "Drop any item whose time or deal is only on a review site or says 'being updated'.",
+        "problem": "Some prices and details are not confirmed on the venue's own pages."
+       }
+      ],
+      "grade": "needs work",
+      "headline": "Rio passes 100% of checks but 17 of 35 items (49%) needed a fix, and 3 of 5 today.",
+      "oneLiner": "STICK TO THE PAGE",
+      "promptChange": "Write every overview using only wording found on the venue's own page, and never add a style, view or menu detail that page does not state.",
+      "wins": [
+       "Every item has a venue-page source plus address and hours, with a 100% pass rate.",
+       "Zero drops in 35 checked items."
+      ]
+     },
+     {
+      "agent": "fern",
+      "bugs": [
+       {
+        "evidence": "Today: Cooper Union page says artist and writer, not photographer and critic, and entry (not seating) is first come; Camerata Nova not called a student group or new works. Past: 'retrospective', 'new' show.",
+        "fix": "Copy the event page's own role and category words; do not upgrade them (retrospective, new, student).",
+        "problem": "Summaries and overviews describe events with labels the page does not use."
+       },
+       {
+        "evidence": "Past note: page says Eventbrite registration is required, not just offered; today first come applies to entry, not seating.",
+        "fix": "Quote the registration or entry rule exactly as the page words it.",
+        "problem": "Entry rules get blurred."
+       }
+      ],
+      "grade": "okay",
+      "headline": "Fern passes 100% of checks with a 37% fix rate (11 of 30), and 2 of 4 items needed fixes today.",
+      "oneLiner": "GOOD PICKS, TRIM IT",
+      "promptChange": "Describe people and events only with the labels on the event page, and state registration and entry rules in the page's exact words.",
+      "wins": [
+       "Strong events today: all four are free with exact times and addresses.",
+       "Zero drops in 30 checked items."
+      ]
+     },
+     {
+      "agent": "basil",
+      "bugs": [
+       {
+        "evidence": "Today: Ruta Oaxaca page does not say the taco deal runs all day. Past: 'known for mussels', 'Italian-leaning', 'opened in 2013'.",
+        "fix": "Only state a deal's hours if the page ties the hours to the deal; otherwise drop the claim.",
+        "problem": "Overviews and conditions add claims the page does not make."
+       },
+       {
+        "evidence": "Past note: OpenTable hours were not confirmed on its own pages; today's Ruta Oaxaca price comes from OpenTable because its own site shows none.",
+        "fix": "Open the venue's own hours page before keeping an item, and note when a price comes only from OpenTable.",
+        "problem": "Details are confirmed on third-party pages instead of the venue's own."
+       }
+      ],
+      "grade": "okay",
+      "headline": "Basil passes 97% of checks with a 41% fix rate (12 of 29), but only 1 of 3 items needed a fix today.",
+      "oneLiner": "CLEAN WORK TODAY",
+      "promptChange": "Say a deal runs 'all day' or 'nightly' only when the venue's page ties those hours to the deal, and leave out 'known for' or opening-year claims.",
+      "wins": [
+       "Best day on the team: 1 fix out of 3 items, and all have page-based times and addresses.",
+       "Careful on sources: noted when a price comes only from OpenTable."
+      ]
+     },
+     {
+      "agent": "juno",
+      "bugs": [
+       {
+        "evidence": "Today: no 'gentle fingerpicked' for Bedouine, no 'big melodies' or 'long jams' for Six60, 'suite' for a commission. Past: 'groovy', 'young', 'experimental'.",
+        "fix": "Describe the act with the page's own genre and lineup words; skip adjectives about sound.",
+        "problem": "Descriptions add mood, style and wording the page never uses."
+       },
+       {
+        "evidence": "Today: a $20 food or drink minimum added to Birdland, but the page lists only ages 10+. Past: extra guests and a singer not on the page.",
+        "fix": "Only list a condition that is printed on that event's page.",
+        "problem": "Conditions are invented or carried over from other shows."
+       }
+      ],
+      "grade": "needs work",
+      "headline": "Juno passes 100% of checks but 13 of 32 items (41%) needed a fix, and 4 of 5 today.",
+      "oneLiner": "ONLY WHAT PAGE SAYS",
+      "promptChange": "Describe each act using only the genre, lineup and condition words printed on that show's page, with no sound adjectives of your own.",
+      "wins": [
+       "Strong lineup: five Manhattan and Brooklyn shows, each with a ticket price and address.",
+       "Zero drops in 32 checked items."
+      ]
+     },
+     {
+      "agent": "vera",
+      "bugs": [
+       {
+        "evidence": "Average 56,599 tokens per check over 7 checks.",
+        "fix": "Open only the one cited page per item and check just the overview, summary and condition, not the whole site.",
+        "problem": "Each check is expensive."
+       },
+       {
+        "evidence": "Today's issues (for example Fonda: 'Only the classic margarita is $11') say what is wrong but give no replacement text.",
+        "fix": "Add a short corrected line to each fix note so the Boss can use it.",
+        "problem": "Notes only list wording problems, not a suggested corrected line."
+       }
+      ],
+      "grade": "okay",
+      "headline": "Vera caught 11 fixes today with clear notes, but each check averages 56,599 tokens and about 49 seconds across 7 checks.",
+      "oneLiner": "FASTER, CHEAPER",
+      "promptChange": "Open only the cited page for each item, check just the summary, overview and condition, and add a one-line corrected wording to every fix note.",
+      "wins": [
+       "Issue notes name the exact wrong phrase and what the page says instead.",
+       "Checks run at 49 seconds, close to the 1 minute target."
+      ]
+     }
+    ]
+   },
+   "run-basil": {
+    "agent": "basil",
+    "agents": {
+     "basil": {
+      "state": "done",
+      "task": "Confirmed 3 food picks"
+     }
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348485036,
+    "log": [
+     {
+      "agent": "basil",
+      "kind": "info",
+      "msg": "Looking for food picks on Tuesday, Nov 10 using Opus",
+      "t": 1794347812301
+     },
+     {
+      "agent": "basil",
+      "kind": "deliver",
+      "msg": "List is ready below · 110650 tokens · passing it to Vera",
+      "t": 1794348485036
+     }
+    ],
+    "model": "opus",
+    "runId": "run-1794347812301",
+    "startedAt": 1794347812301,
+    "stats": {
+     "durationMs": 317471,
+     "items": 3,
+     "model": "opus",
+     "toolUses": 74,
+     "totalTokens": 110650
+    },
+    "status": "done"
+   },
+   "run-boss": {
+    "agent": "boss",
+    "agents": {
+     "boss": {
+      "state": "done",
+      "task": "Issue ready: 17 items in 4 sections · team review ready"
+     }
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794349021081,
+    "log": [
+     {
+      "agent": "boss",
+      "kind": "info",
+      "msg": "Pulling the lists and Vera's scorecard",
+      "t": 1794348897104
+     },
+     {
+      "agent": "boss",
+      "kind": "deliver",
+      "msg": "The issue and the team review are ready",
+      "t": 1794349021081
+     }
+    ],
+    "model": "sonnet",
+    "runId": "mgr-1794348897104",
+    "startedAt": 1794348897104,
+    "stats": {
+     "durationMs": 30716,
+     "items": 17,
+     "model": "sonnet",
+     "toolUses": 1,
+     "totalTokens": 53846
+    },
+    "status": "done"
+   },
+   "run-fern": {
+    "agent": "fern",
+    "agents": {
+     "fern": {
+      "state": "done",
+      "task": "Confirmed 4 free events"
+     }
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348472412,
+    "log": [
+     {
+      "agent": "fern",
+      "kind": "info",
+      "msg": "Looking for free events on Tuesday, Nov 10 using Opus",
+      "t": 1794347812300
+     },
+     {
+      "agent": "fern",
+      "kind": "deliver",
+      "msg": "List is ready below · 130127 tokens · passing it to Vera",
+      "t": 1794348472412
+     }
+    ],
+    "model": "opus",
+    "runId": "run-1794347812300",
+    "startedAt": 1794347812300,
+    "stats": {
+     "durationMs": 381761,
+     "items": 4,
+     "model": "opus",
+     "toolUses": 99,
+     "totalTokens": 130127
+    },
+    "status": "done"
+   },
+   "run-juno": {
+    "agent": "juno",
+    "agents": {
+     "juno": {
+      "state": "done",
+      "task": "Confirmed 5 live shows"
+     }
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348498674,
+    "log": [
+     {
+      "agent": "juno",
+      "kind": "info",
+      "msg": "Looking for live shows on Tuesday, Nov 10 using Opus",
+      "t": 1794347812302
+     },
+     {
+      "agent": "juno",
+      "kind": "deliver",
+      "msg": "List is ready below · 141708 tokens · passing it to Vera",
+      "t": 1794348498674
+     }
+    ],
+    "model": "opus",
+    "runId": "run-1794347812302",
+    "startedAt": 1794347812302,
+    "stats": {
+     "durationMs": 503373,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 118,
+     "totalTokens": 141708
+    },
+    "status": "done"
+   },
+   "run-rio": {
+    "agent": "rio",
+    "agents": {
+     "rio": {
+      "state": "done",
+      "task": "Confirmed 5 happy hours"
+     }
+    },
+    "date": "2026-11-10",
+    "finishedAt": 1794348453765,
+    "log": [
+     {
+      "agent": "rio",
+      "kind": "info",
+      "msg": "Looking for happy hours on Tuesday, Nov 10 using Opus",
+      "t": 1794347812299
+     },
+     {
+      "agent": "rio",
+      "kind": "deliver",
+      "msg": "List is ready below · 106787 tokens · passing it to Vera",
+      "t": 1794348453765
+     }
+    ],
+    "model": "opus",
+    "runId": "run-1794347812299",
+    "startedAt": 1794347812299,
+    "stats": {
+     "durationMs": 457485,
+     "items": 5,
+     "model": "opus",
+     "toolUses": 70,
+     "totalTokens": 106787
+    },
+    "status": "done"
+   },
+   "scorecard": {
+    "entries": [
+     {
+      "agent": "rio",
+      "at": 1792295538752,
+      "checkId": "chk-1792295462512",
+      "checkModel": "opus",
+      "checkTokens": 50665,
+      "checked": 4,
+      "date": "2026-10-12",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": null,
+      "issues": [],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": null
+     },
+     {
+      "agent": "rio",
+      "at": 1792296386733,
+      "checkId": "chk-1792296310899",
+      "checkModel": "opus",
+      "checkTokens": 51281,
+      "checked": 6,
+      "date": "2026-10-18",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": null,
+      "issues": [],
+      "ok": 6,
+      "passRate": 100,
+      "researchTokens": 94314
+     },
+     {
+      "agent": "fern",
+      "at": 1792297075437,
+      "checkId": "chk-1792296999468",
+      "checkModel": "opus",
+      "checkTokens": 49076,
+      "checked": 5,
+      "date": "2026-10-18",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": null,
+      "issues": [],
+      "ok": 5,
+      "passRate": 100,
+      "researchTokens": 112003
+     },
+     {
+      "agent": "rio",
+      "at": 1792299435372,
+      "checkId": "chk-1792299320571",
+      "checkModel": "opus",
+      "checkTokens": 53247,
+      "checked": 6,
+      "date": "2026-10-18",
+      "drop": 0,
+      "fix": 3,
+      "forRunId": null,
+      "issues": [],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 88322
+     },
+     {
+      "agent": "fern",
+      "at": 1792300233046,
+      "checkId": "chk-1792300122895",
+      "checkModel": "opus",
+      "checkTokens": 55615,
+      "checked": 6,
+      "date": "2026-10-18",
+      "drop": 0,
+      "fix": 3,
+      "forRunId": null,
+      "issues": [],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 113791
+     },
+     {
+      "agent": "rio",
+      "at": 1792381515180,
+      "checkId": "chk-1792381406615",
+      "checkModel": "opus",
+      "checkTokens": 55674,
+      "checked": 6,
+      "date": "2026-10-18",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": null,
+      "issues": [],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": 101160
+     },
+     {
+      "agent": "fern",
+      "at": 1792382241776,
+      "checkId": "chk-1792382140929",
+      "checkModel": "opus",
+      "checkTokens": 50269,
+      "checked": 5,
+      "date": "2026-10-18",
+      "drop": 1,
+      "fix": 2,
+      "forRunId": null,
+      "issues": [],
+      "ok": 2,
+      "passRate": 80,
+      "researchTokens": 104691
+     },
+     {
+      "agent": "rio",
+      "at": 1792389352275,
+      "checkId": "chk-1792389251171",
+      "checkModel": "opus",
+      "checkTokens": 58069,
+      "checked": 5,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": null,
+      "issues": [],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 80020
+     },
+     {
+      "agent": "fern",
+      "at": 1792389401604,
+      "checkId": "chk-1792389359587",
+      "checkModel": "opus",
+      "checkTokens": 50218,
+      "checked": 2,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": null,
+      "issues": [],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 128433
+     },
+     {
+      "agent": "basil",
+      "at": 1792389480414,
+      "checkId": "chk-1792389406830",
+      "checkModel": "opus",
+      "checkTokens": 54655,
+      "checked": 4,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 3,
+      "forRunId": null,
+      "issues": [],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 125111
+     },
+     {
+      "agent": "juno",
+      "at": 1792389580793,
+      "checkId": "chk-1792389486238",
+      "checkModel": "opus",
+      "checkTokens": 57698,
+      "checked": 6,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": null,
+      "issues": [],
+      "ok": 6,
+      "passRate": 100,
+      "researchTokens": 87497
+     },
+     {
+      "agent": "rio",
+      "at": 1792422958923,
+      "checkId": "chk-1792422820773",
+      "checkModel": "opus",
+      "checkTokens": 58631,
+      "checked": 5,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 4,
+      "forRunId": "run-1792421901039",
+      "issues": [
+       "Venue pages don't mention the Mermaid Inn team or small plates.",
+       "Venue pages don't mention New England-style rolls or a raw bar.",
+       "Venue page mentions bridge and skyline views, not the East River.",
+       "Venue site talks up frozen margaritas and tacos, not cocktails."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 100397
+     },
+     {
+      "agent": "fern",
+      "at": 1792423028137,
+      "checkId": "chk-1792422971546",
+      "checkModel": "opus",
+      "checkTokens": 51336,
+      "checked": 3,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792421901039",
+      "issues": [
+       "Page says Eventbrite registration is required, not just offered.",
+       "The exhibit is about the library and the young democracy, not books in early America."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 145020
+     },
+     {
+      "agent": "basil",
+      "at": 1792423162404,
+      "checkId": "chk-1792423028175",
+      "checkModel": "opus",
+      "checkTokens": 58502,
+      "checked": 5,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792421901039",
+      "issues": [
+       "Page says wine or beverage pairings come with the dinner. It never says they cost extra.",
+       "Overview says 'known for' mussels, but the site never says that."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 135381
+     },
+     {
+      "agent": "juno",
+      "at": 1792423249303,
+      "checkId": "chk-1792423162448",
+      "checkModel": "opus",
+      "checkTokens": 54329,
+      "checked": 5,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792421901039",
+      "issues": [
+       "Page gives the address as Frederick P. Rose Hall, Broadway at 60th Street, not 10 Columbus Circle.",
+       "Page doesn't call this quartet groovy, experimental or young; the experimental project was his May show."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 101371
+     },
+     {
+      "agent": "rio",
+      "at": 1792463521344,
+      "checkId": "chk-1792463407828",
+      "checkModel": "opus",
+      "checkTokens": 58366,
+      "checked": 5,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792462826003",
+      "issues": [
+       "Site says drinks since 2008 but doesn't mention food.",
+       "No time is listed for Martini Monday, and the homepage says specials are being updated. The antique bar and disco ball come from Google reviews, not Mary's own pages."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 83198
+     },
+     {
+      "agent": "fern",
+      "at": 1792463597548,
+      "checkId": "chk-1792463533730",
+      "checkModel": "opus",
+      "checkTokens": 51503,
+      "checked": 2,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": "run-1792462826004",
+      "issues": [],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 110795
+     },
+     {
+      "agent": "basil",
+      "at": 1792463695832,
+      "checkId": "chk-1792463604726",
+      "checkModel": "opus",
+      "checkTokens": 55670,
+      "checked": 4,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792462826005",
+      "issues": [
+       "Site calls it American food; it never says Italian-leaning.",
+       "Site never says it opened in 2013, and the OpenTable hours were not confirmed on its own pages."
+      ],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 108586
+     },
+     {
+      "agent": "juno",
+      "at": 1792463765858,
+      "checkId": "chk-1792463703010",
+      "checkModel": "opus",
+      "checkTokens": 52140,
+      "checked": 2,
+      "date": "2026-10-19",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792462826006",
+      "issues": [
+       "Page doesn't say Broadway performers drop in, only a Broadway-flavored show with show-biz guests."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 72635
+     },
+     {
+      "agent": "rio",
+      "at": 1792557226594,
+      "checkId": "chk-1792557112846",
+      "checkModel": "opus",
+      "checkTokens": 57451,
+      "checked": 4,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 4,
+      "forRunId": "run-1792556414781",
+      "issues": [
+       "Deals, times and address match; 'raw bar' appears only in hidden page keywords.",
+       "Deals and hours match; the page never mentions small plates to share.",
+       "Deals and hours match; the site doesn't say home-style tacos, it says recipes like grandma made.",
+       "Deals and hours match; the patio shows up only as a photo caption, not in any description."
+      ],
+      "ok": 0,
+      "passRate": 100,
+      "researchTokens": 97066
+     },
+     {
+      "agent": "fern",
+      "at": 1792557327194,
+      "checkId": "chk-1792557240828",
+      "checkModel": "opus",
+      "checkTokens": 54880,
+      "checked": 4,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792556414782",
+      "issues": [
+       "Page doesn't call the show a retrospective; it says only exhibition.",
+       "Pages don't call the Woolfalk show new or say teens made the collection show."
+      ],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 102254
+     },
+     {
+      "agent": "basil",
+      "at": 1792557431123,
+      "checkId": "chk-1792557335229",
+      "checkModel": "opus",
+      "checkTokens": 56949,
+      "checked": 5,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 0,
+      "forRunId": "run-1792556414783",
+      "issues": [],
+      "ok": 5,
+      "passRate": 100,
+      "researchTokens": 119383
+     },
+     {
+      "agent": "juno",
+      "at": 1792557575890,
+      "checkId": "chk-1792557431131",
+      "checkModel": "opus",
+      "checkTokens": 58348,
+      "checked": 5,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792556414784",
+      "issues": [
+       "Matt Munisteri is this week's guest, so there is no extra guest beyond him.",
+       "Page names no quintet and no singer Tamieyah Johnson."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 87587
+     },
+     {
+      "agent": "rio",
+      "at": 1792627882804,
+      "checkId": "chk-1792627773372",
+      "checkModel": "opus",
+      "checkTokens": 58720,
+      "checked": 6,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792627231020",
+      "issues": [
+       "The venue's site doesn't mention the name's meaning or a haberdashery building.",
+       "The venue's pages never mention Stone Street."
+      ],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": 119005
+     },
+     {
+      "agent": "fern",
+      "at": 1792627970095,
+      "checkId": "chk-1792627892337",
+      "checkModel": "opus",
+      "checkTokens": 57266,
+      "checked": 6,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 3,
+      "forRunId": "run-1792627231020",
+      "issues": [
+       "Page doesn't mention Central Park landscapes or call her a Central Park historian.",
+       "Page doesn't say 'including its exhibitions'; entrance is toward E 166th St.",
+       "Page doesn't say proof of residency is needed for free Wednesdays."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 129385
+     },
+     {
+      "agent": "basil",
+      "at": 1792628068187,
+      "checkId": "chk-1792627979249",
+      "checkModel": "opus",
+      "checkTokens": 57721,
+      "checked": 5,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 4,
+      "forRunId": "run-1792627231020",
+      "issues": [
+       "Page doesn't say dinner is served nightly; it calls itself a Mediterranean-inspired steakhouse.",
+       "Page doesn't mention South Slope or chilled seafood; it describes itself as a place for dinner and drinks.",
+       "Page says up to 140 vendors only in peak season; 53 were listed for Oct 21.",
+       "Page doesn't give the market's size, so 'small' is not supported."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 111826
+     },
+     {
+      "agent": "juno",
+      "at": 1792628147871,
+      "checkId": "chk-1792628077511",
+      "checkModel": "opus",
+      "checkTokens": 56050,
+      "checked": 5,
+      "date": "2026-10-21",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792627231020",
+      "issues": [
+       "Page says weekly guest artists, not always guitarists; upcoming guests include a trumpeter."
+      ],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": 91767
+     },
+     {
+      "agent": "rio",
+      "at": 1792886273035,
+      "checkId": "chk-1792886182743",
+      "checkModel": "opus",
+      "checkTokens": 55595,
+      "checked": 4,
+      "date": "2026-10-24",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792885570331",
+      "issues": [
+       "Page does not mention LGBTQ+ friendly or state Black woman-owned."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 103937
+     },
+     {
+      "agent": "fern",
+      "at": 1792886374819,
+      "checkId": "chk-1792886283803",
+      "checkModel": "opus",
+      "checkTokens": 56338,
+      "checked": 5,
+      "date": "2026-10-24",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792885570331",
+      "issues": [
+       "The page has an RSVP link but doesn't say RSVP is required or that space is limited."
+      ],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": 93049
+     },
+     {
+      "agent": "basil",
+      "at": 1792886518294,
+      "checkId": "chk-1792886382862",
+      "checkModel": "opus",
+      "checkTokens": 62452,
+      "checked": 4,
+      "date": "2026-10-24",
+      "drop": 1,
+      "fix": 1,
+      "forRunId": "run-1792885570331",
+      "issues": [
+       "The pages don't say how many vendors there are, so 'dozens' is removed.",
+       "Couldn't confirm the 89 South St address on an organizer page, and the date shows no year."
+      ],
+      "ok": 2,
+      "passRate": 75,
+      "researchTokens": 98179
+     },
+     {
+      "agent": "juno",
+      "at": 1792886604592,
+      "checkId": "chk-1792886518329",
+      "checkModel": "opus",
+      "checkTokens": 55619,
+      "checked": 5,
+      "date": "2026-10-24",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792885570331",
+      "issues": [
+       "Page lists all three acts but doesn't say who headlines.",
+       "This page only shows the 7–8pm first set, so no 9pm set is confirmed."
+      ],
+      "ok": 3,
+      "passRate": 100,
+      "researchTokens": 95071
+     },
+     {
+      "agent": "rio",
+      "at": 1792937664257,
+      "checkId": "chk-1792937540975",
+      "checkModel": "opus",
+      "checkTokens": 60686,
+      "checked": 6,
+      "date": "2026-10-25",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792936722051",
+      "issues": [
+       "Venue pages don't mention Mediterranean food or European wines."
+      ],
+      "ok": 5,
+      "passRate": 100,
+      "researchTokens": 116873
+     },
+     {
+      "agent": "fern",
+      "at": 1792937751865,
+      "checkId": "chk-1792937673026",
+      "checkModel": "opus",
+      "checkTokens": 56368,
+      "checked": 6,
+      "date": "2026-10-25",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792936722051",
+      "issues": [
+       "Page doesn't call it the closing film or give the plot, director role or year."
+      ],
+      "ok": 5,
+      "passRate": 100,
+      "researchTokens": 105931
+     },
+     {
+      "agent": "basil",
+      "at": 1792937819833,
+      "checkId": "chk-1792937751873",
+      "checkModel": "opus",
+      "checkTokens": 54017,
+      "checked": 3,
+      "date": "2026-10-25",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1792936722051",
+      "issues": [
+       "Page says the roast is striploin with beef fat potatoes, not dry-aged rump.",
+       "Its own pages never mention a raw bar, so that detail is removed."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 133879
+     },
+     {
+      "agent": "juno",
+      "at": 1792937905842,
+      "checkId": "chk-1792937819842",
+      "checkModel": "opus",
+      "checkTokens": 55594,
+      "checked": 5,
+      "date": "2026-10-25",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1792936722051",
+      "issues": [
+       "Page doesn't say it's in a small room."
+      ],
+      "ok": 4,
+      "passRate": 100,
+      "researchTokens": 87364
+     },
+     {
+      "agent": "rio",
+      "at": 1794348639456,
+      "checkId": "chk-1794348525515",
+      "checkModel": "opus",
+      "checkTokens": 62987,
+      "checked": 5,
+      "date": "2026-11-10",
+      "drop": 0,
+      "fix": 3,
+      "forRunId": "run-1794347812299",
+      "issues": [
+       "OpenTable calls it casual dining, not upscale-casual.",
+       "Only the classic margarita is $11, and the site never says authentic or fun.",
+       "Site calls it a gastropub with pub fare; a seasonal dinner menu isn't mentioned."
+      ],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 106787
+     },
+     {
+      "agent": "fern",
+      "at": 1794348717076,
+      "checkId": "chk-1794348648175",
+      "checkModel": "opus",
+      "checkTokens": 55524,
+      "checked": 4,
+      "date": "2026-11-10",
+      "drop": 0,
+      "fix": 2,
+      "forRunId": "run-1794347812300",
+      "issues": [
+       "The page doesn't call it a student group or call the Barry and Lang pieces new works.",
+       "Page calls him an artist and writer, not a photographer and critic, and says entry, not seating, is first come."
+      ],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 130127
+     },
+     {
+      "agent": "basil",
+      "at": 1794348785094,
+      "checkId": "chk-1794348717102",
+      "checkModel": "opus",
+      "checkTokens": 54563,
+      "checked": 3,
+      "date": "2026-11-10",
+      "drop": 0,
+      "fix": 1,
+      "forRunId": "run-1794347812301",
+      "issues": [
+       "Page shows Tuesday hours 11am–10pm but doesn't say the taco deal runs all day."
+      ],
+      "ok": 2,
+      "passRate": 100,
+      "researchTokens": 110650
+     },
+     {
+      "agent": "juno",
+      "at": 1794348882823,
+      "checkId": "chk-1794348785131",
+      "checkModel": "opus",
+      "checkTokens": 57140,
+      "checked": 5,
+      "date": "2026-11-10",
+      "drop": 0,
+      "fix": 4,
+      "forRunId": "run-1794347812302",
+      "issues": [
+       "The page lists no $20 food or drink minimum, only ages 10+.",
+       "The page calls 'Michel' a new commission, never a suite.",
+       "The page never says 'gentle fingerpicked' and describes the new album as fuller and orchestral.",
+       "The page doesn't mention 'big melodies' or 'long jams'."
+      ],
+      "ok": 1,
+      "passRate": 100,
+      "researchTokens": 141708
+     }
+    ],
+    "seededFrom": "history",
+    "updatedAt": 1794348882823
+   }
+  }
+ },
+ "next": null
+}

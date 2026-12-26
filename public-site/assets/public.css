@@ -1,0 +1,28 @@
+/* Public version of the office page: no run controls, plus the week view and the agents' setup. */
+.controls,#team .card>button,#run-boss{display:none!important}
+
+.pub{display:flex;flex-direction:column;gap:14px}
+.pub h2{margin:0}
+.pub h3{margin:0;font-size:15px}
+.pub p{margin:0;overflow-wrap:anywhere}
+.pub-title{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--fg)}
+.pub-lede{font-size:16px;max-width:65ch}
+.pub-sub{font-size:13px;color:var(--muted)}
+.pub-days{display:flex;gap:6px;overflow-x:auto;padding:3px}
+.pub-days .btn{flex:none;min-height:40px}
+.pub-group{display:flex;flex-direction:column;gap:8px}
+.pub-group>h3{display:flex;align-items:center;gap:8px}
+.pub-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.pub-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.pub-item b{font-size:15px}
+.pub-item .why{color:var(--muted)}
+.pub-item .where{font-size:13px;color:var(--muted)}
+.pub-item a,.pub p a,.pub li a{color:var(--accent)}
+.pub details summary{cursor:pointer;font-size:14px;color:var(--accent);padding:6px 0}
+.pub details .pub-list{margin-top:6px}
+.pub pre{margin:6px 0 0;padding:12px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-mono);font-size:12px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.pub-try{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pub ul.pub-links{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pub-dot{width:10px;height:10px;border-radius:2px;flex:none;background:var(--wc)}
+details.pub-all>summary{cursor:pointer;font-size:14px;color:var(--accent);padding:8px 0}
+details.pub-all>.lists{margin-top:12px}

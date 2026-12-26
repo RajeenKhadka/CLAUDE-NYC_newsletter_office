@@ -10,7 +10,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from migrate import MIGRATIONS_DIR, changesets, checksum, migrate, status
+from migrate import MIGRATIONS_DIR, changesets, checksum, direct_url, migrate, status
 
 
 def test_changesets_sorted_by_number(tmp_path: Path) -> None:
@@ -38,6 +38,13 @@ def test_checksum_ignores_line_endings(tmp_path: Path) -> None:
     a.write_bytes(b"select 1;\nselect 2;\n")
     b.write_bytes(b"select 1;\r\nselect 2;\r\n")
     assert checksum(a) == checksum(b)
+
+
+def test_neon_pooled_address_becomes_direct() -> None:
+    tail = "c-1.us-east-2.aws.neon.tech/neondb?sslmode=require"
+    assert direct_url(f"postgresql://u:p@ep-cool-name-123-pooler.{tail}") == f"postgresql://u:p@ep-cool-name-123.{tail}"
+    for url in [f"postgresql://u:p@ep-cool-name-123.{tail}", "postgresql://u:p@localhost/my-pooler.db"]:
+        assert direct_url(url) == url
 
 
 def test_repo_changesets_are_valid() -> None:
@@ -74,12 +81,13 @@ ITEM = {
     "address": "89 MacDougal St", "condition": None,
     "overview": "Greenwich Village seafood restaurant and oyster bar.",
     "confirmed_on": "venue menus page", "source_date": None, "verdict": None,
+    "days": ["2026-10-21"],
 }
 
 
 def insert(c: psycopg.Connection, table: str, row: dict) -> None:
     cols = ", ".join(row)
-    marks = ", ".join(["%s"] * len(row))
+    marks = ", ".join("%s::date[]" if k == "days" else "%s" for k in row)
     c.execute(f"insert into nyc_today.{table} ({cols}) values ({marks})", list(row.values()))
 
 
@@ -123,6 +131,10 @@ def test_good_item_inserts(conn) -> None:
         {"summary": "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen"},
         {"confirmed_on": "x" * 81},
         {"date": "2026-10-22"},                             # must match its run
+        {"days": []},                                       # must run on at least one day
+        {"days": None},
+        {"days": ["2026-10-20"]},                           # before the week starts
+        {"days": ["2026-10-21", "2026-10-28"]},             # after the week ends
     ],
 )
 def test_bad_item_rejected(conn, change: dict) -> None:
@@ -151,3 +163,22 @@ def test_vera_run_needs_target(conn) -> None:
     with pytest.raises(psycopg.errors.IntegrityError):
         insert(conn, "runs", {**RUN, "run_id": "chk-1", "agent": "vera"})
     insert(conn, "runs", {**RUN, "run_id": "chk-1", "agent": "vera", "target": "rio"})
+
+
+@needs_db
+def test_item_can_run_all_week(conn) -> None:
+    migrate(conn)
+    insert(conn, "runs", RUN)
+    insert(conn, "items", {**ITEM, "days": [f"2026-10-{d}" for d in range(21, 28)]})
+
+
+@needs_db
+def test_existing_items_get_their_own_day(conn, tmp_path: Path) -> None:
+    first, second = changesets()[:2]
+    (tmp_path / first.name).write_bytes(first.read_bytes())
+    migrate(conn, tmp_path)
+    insert(conn, "runs", RUN)
+    insert(conn, "items", {k: v for k, v in ITEM.items() if k != "days"})
+    (tmp_path / second.name).write_bytes(second.read_bytes())
+    migrate(conn, tmp_path)
+    assert conn.execute("select days = array[date] from nyc_today.items").fetchone() == (True,)

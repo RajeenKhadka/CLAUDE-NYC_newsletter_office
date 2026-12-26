@@ -6,4 +6,10 @@ Run it on its own over stdio (for Claude Code):
 
 from fastmcp import FastMCP
 
-mcp = FastMCP("my-mcp")
+from app.tools import newsletter
+
+mcp = FastMCP("nyc-today")
+
+mcp.add_tool(newsletter.get_latest_issue)
+mcp.add_tool(newsletter.search_picks)
+mcp.add_tool(newsletter.get_team_stats)
