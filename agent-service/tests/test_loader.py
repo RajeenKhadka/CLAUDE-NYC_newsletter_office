@@ -55,3 +55,7 @@ def test_nyc_today_prompt_is_weekly() -> None:
     assert "<Month D" not in prompt and "13 ITEM SHAPE" not in prompt
     for name in ["rio", "fern", "basil", "juno"]:
         assert "<DAYS>" in load_office("nyc_today").agents[name].body
+
+
+def test_run_never_waits_for_usage_numbers() -> None:
+    assert "Never end your turn to wait for usage numbers" in build_prompt(load_office("nyc_today"))
