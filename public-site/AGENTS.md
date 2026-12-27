@@ -18,3 +18,4 @@ seed.json            Shown until the first issue is published
 - Nothing on the site may start a run or link to a Claude account.
 - `SNAPSHOT_URL` is the `mcp-service` address to get the latest issue from. Without it, the build uses `seed.json`.
 - After a change, build the site and run its tests.
+- Render rebuilds the site when a merge to `main` changes one of the paths in its `buildFilter` (`render.yaml`).
