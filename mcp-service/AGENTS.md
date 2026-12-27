@@ -44,3 +44,7 @@ A real environment variable takes priority over `.env.local`.
   The URL itself is a secret, so never log it.
 
 Database tests run only with `TEST_DATABASE_URL`: see the warning in `db-migration/AGENTS.md`.
+
+## Deploys
+
+- Render redeploys this service when a merge to `main` changes `mcp-service/` or `db-migration/`. The build also applies pending changesets.
