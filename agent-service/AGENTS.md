@@ -25,3 +25,7 @@ web/<office>/        the office page, published as a Claude Artifact (not served
 ## Office page
 
 `public-site/build.py` reuses the office page. After changing the page, build the site and run its tests.
+
+## Deploys
+
+- Render redeploys this service when a merge to `main` changes `agent-service/`.
