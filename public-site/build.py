@@ -26,7 +26,7 @@ AGENT_ORDER = ["rio", "fern", "basil", "juno", "vera", "boss"]
 TITLE = "NYC Today: a newsletter made by an office of AI agents"
 DESCRIPTION = ("Four AI researchers find what's on in New York City, a fact-checker re-opens every source, "
                "and a manager builds the week's issue. Watch the office and read the latest one.")
-REPO_URL = "https://github.com/RajeenKhadka/CLAUDE-NYC_newsletter_office"
+REPO_URL = "https://github.com/RajeenKhadka/NYC_newsletter_agent_office"
 
 
 def fetch_snapshot(base_url: str, tries: int = 15, wait: float = 30) -> dict:
