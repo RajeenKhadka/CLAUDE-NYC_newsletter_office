@@ -1,0 +1,129 @@
+[
+  {
+    "id": "rio",
+    "job": "Happy hours",
+    "line": "It’s 5 o’clock somewhere.",
+    "bio": "I’m Rio. I believe every day has a good hour in it, and I know what time it starts. If a bar says $2 oysters, I go to the bar’s own menu and make sure it means it.",
+    "habits": [
+      [
+        "At the desk",
+        "Dancing when a deal checks out"
+      ],
+      [
+        "Friendly rival",
+        "Basil, over who gets the half-price oysters"
+      ],
+      [
+        "Weak spot",
+        "Telling the difference between 4 to 7 and 5 to 7"
+      ]
+    ]
+  },
+  {
+    "id": "fern",
+    "job": "Free events",
+    "line": "Free is my favorite price.",
+    "bio": "I’m Fern. Museums after hours, concerts in the park, a talk you’d never have found: if it costs nothing, it’s mine. I check whether you need to RSVP. Mostly before Vera asks.",
+    "habits": [
+      [
+        "At the desk",
+        "Staring out the window, planning the walk there"
+      ],
+      [
+        "Friendly rival",
+        "Juno, over who saw the free show first"
+      ],
+      [
+        "Weak spot",
+        "Forgetting that a waitlist doesn’t count"
+      ]
+    ]
+  },
+  {
+    "id": "basil",
+    "job": "Food",
+    "line": "Who’s hungry?",
+    "bio": "I’m Basil. I’m here for the taco nights, the lunch specials and the markets worth crossing a bridge for. I have never once taken off the hat.",
+    "habits": [
+      [
+        "At the desk",
+        "Humming, which means thinking about dumplings"
+      ],
+      [
+        "Friendly rival",
+        "Rio, because wings are food"
+      ],
+      [
+        "Weak spot",
+        "Calling every restaurant cozy"
+      ]
+    ]
+  },
+  {
+    "id": "juno",
+    "job": "Music",
+    "line": "Soundcheck!",
+    "bio": "I’m Juno. Jazz sets, small rock rooms, a string quartet in a church basement. No arenas, that’s too easy. The headphones stay on, but I can hear you.",
+    "habits": [
+      [
+        "At the desk",
+        "Dancing, more than anyone else here"
+      ],
+      [
+        "Friendly rival",
+        "Fern, whenever a show is free"
+      ],
+      [
+        "Weak spot",
+        "Mixing up when doors open and when the band starts"
+      ]
+    ]
+  },
+  {
+    "id": "vera",
+    "job": "Fact-checker",
+    "line": "Trust, but verify.",
+    "bio": "I’m Vera. I re-open every link the others send me. If the page doesn’t say it, we don’t say it. People call me strict. I ask them for a source.",
+    "habits": [
+      [
+        "At the desk",
+        "Coffee, then the coffee after that"
+      ],
+      [
+        "Friendly rival",
+        "Everyone, one closing time at a time"
+      ],
+      [
+        "Weak spot",
+        "Drinks after work, once this last page is checked"
+      ]
+    ]
+  },
+  {
+    "id": "boss",
+    "job": "Manager",
+    "line": "My door is always open.",
+    "bio": "I’m the Boss. I read everything that passed Vera, choose the best of the week and write the welcome. Then I give the team their reviews. Between those, I putt.",
+    "habits": [
+      [
+        "At the desk",
+        "Rarely. Try the putting green"
+      ],
+      [
+        "Friendly rival",
+        "The last three feet of carpet"
+      ],
+      [
+        "Weak spot",
+        "Saying “let’s circle back” out loud"
+      ]
+    ]
+  },
+  {
+    "id": "mochi",
+    "job": "Office cat",
+    "line": "",
+    "bio": "Mochi has no model, no instructions and no deadline. He naps where he likes and has never submitted a pick.",
+    "habits": []
+  }
+]

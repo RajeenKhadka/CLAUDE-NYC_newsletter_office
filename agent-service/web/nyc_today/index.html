@@ -1247,8 +1247,9 @@ var SKYPAL={
   sunset:{top:'#3f3f86',bot:'#f59a5c',far:'#8a6a8a',near:'#4a3a5c',mark:'#55426a',crown:'#f4c7a0',water:'#a8607a'},
   night:{top:'#0b1430',bot:'#26385f',far:'#1c2847',near:'#0f1830',mark:'#141f3c',crown:'#f4f1d0',water:'#1a2a4f'}
 };
+/* the window looks out on New York, so it keeps New York time wherever the visitor is */
 function skyMode(){
-  var h=new Date().getHours();
+  var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date());
   return h>=20||h<6?'night':h<8?'dawn':h>=17?'sunset':'day';
 }
 function mix(a,b,t){
@@ -2328,11 +2329,21 @@ function connect(){
   }).catch(function(){note('Live data is not available in this view, so the office is running on its own.');});
 }
 
-/* read-only hooks for the World map and the Dev Office */
+/* read-only hooks for the World map, the Dev Office and the public site */
 window.NYC_OFFICE={
   busy:function(){try{return anyBusy()||mgrBusy();}catch(e){return false;}},
   issue:function(){return MGR.issue||null;},
   openIssue:function(){renderIssue();openDlg(issueDlg);},
+  sky:function(){return SKY.mode;},
+  /* one standing character on a 28x28 canvas outside the office */
+  portrait:function(id,c){
+    var w=id==='boss'?boss:byId[id],real=cat;
+    g=c.getContext('2d');g.clearRect(0,0,28,28);
+    if(id==='mochi'){cat={x:13,y:26,dir:1,st:'sit',t:0,dur:9};drawCat();cat=real;}
+    else if(w)drawPerson(Object.assign({},w,{x:14,y:27,d:'d',walk:0,seated:false,cur:Math.floor(simT/3)%2?{fx:'dance'}:null,
+      carry:id==='vera'?'mug':id==='boss'?'putter':null}));
+    g=ctx;
+  },
   agents:function(){
     return workers.map(function(w){return {id:w.id,color:w.color,dark:w.dark,skin:w.skin,hair:w.hair,remote:w.remote};})
       .concat([{id:'boss',color:boss.color,dark:boss.dark,skin:boss.skin,hair:boss.hair,remote:boss.remote}]);
