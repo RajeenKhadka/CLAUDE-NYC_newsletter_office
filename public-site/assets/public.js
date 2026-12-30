@@ -93,7 +93,7 @@ function sectionBlock(s,items){
   if(items.length>PER_SECTION){
     var more=el('details','more'),rest=el('ul','rows');
     items.slice(PER_SECTION).forEach(function(it){rest.appendChild(row(it));});
-    box.appendChild(add(more,el('summary',null,'Show '+(items.length-PER_SECTION)+' more'),rest));
+    box.appendChild(add(more,add(el('summary'),el('span','less','Show fewer'),el('span','plus','Show '+(items.length-PER_SECTION)+' more')),rest));
   }
   return box;
 }
@@ -160,15 +160,31 @@ function agentsPanel(){
 
 /* ---------- how it works ---------- */
 function block(title){return add(el('section','block'),el('h2',null,title));}
+/* a row that opens: a face, a title, a line of detail and an arrow */
+function fold(id,agent,title,detail,body){
+  var d=el('details');d.id=id;
+  return add(d,add(el('summary'),face(agent),add(el('div'),el('b',null,title),detail&&el('span',null,detail)),el('span','open')),add(el('div','in'),body));
+}
+/* One row per researcher around the lists the office script fills in. A run that is missing gets no row. */
+function foundRows(){
+  var box=el('div','conf'),lists=Array.prototype.slice.call(document.getElementById('lists').children);
+  PUB.agents.forEach(function(a){
+    var res=docs['results-'+a.id],n=((docs['checks-'+a.id]||{}).counts)||{};
+    var sec=lists.filter(function(l){return l.querySelector('h2').textContent===a.section;})[0];
+    if(!res||!sec)return;
+    var count=(Array.isArray(res.items)?res.items:[]).filter(function(it){return it&&str(it.name);}).length;
+    var detail=[count+' found',n.fix&&n.fix+' fixed by Vera',n.drop&&n.drop+' dropped'].filter(Boolean).join(', ');
+    box.appendChild(fold('found-'+a.id,a.id,a.name+'’s '+a.section.toLowerCase(),detail,sec.querySelector('.list')));
+  });
+  return box;
+}
 function howPanel(){
   var p=el('section','panel'),conf=el('div','conf'),$=function(id){return document.getElementById(id);};p.setAttribute('aria-label','How it works');
   add(p,add(el('header','lead'),el('h1',null,'How it works'),
     el('p',null,'Once a week, four researchers start at the same time. Vera re-opens every source and marks each pick checked, fixed or dropped. The Boss builds the issue and reviews the team. It comes out on Monday at 9am New York time.')));
   PUB.agents.forEach(function(a){
-    var d=el('details'),box=el('div','in');d.id='setup-'+a.id;
     var model='Claude '+a.model.charAt(0).toUpperCase()+a.model.slice(1);
-    add(d,add(el('summary'),face(a.id),add(el('div'),el('b',null,a.name),el('span',null,a.section+', runs on '+model)),el('span','open')),box);
-    add(box,el('pre',null,a.body));conf.appendChild(d);
+    conf.appendChild(fold('setup-'+a.id,a.id,a.name,a.section+', runs on '+model,el('pre',null,a.body)));
   });
   p.appendChild(add(block('Agent configurations'),el('p','quiet','These are the real instructions the office runs on.'),conf));
   /* the office script keeps these parts up to date wherever they sit */
@@ -176,11 +192,10 @@ function howPanel(){
   review.addEventListener('click',function(){$('openReview').click();});
   p.appendChild(add(block('The latest run'),$('pipe'),review));
   p.appendChild(add(block('Activity'),$('log'),$('logEmpty')));
-  var all=el('details','fold');add(all,el('summary',null,'Show every item, with Vera’s corrections'),$('lists'));
-  p.appendChild(add(block('Everything the agents found'),all));
+  var found=foundRows();
+  if(found.children.length)p.appendChild(add(block('Everything the agents found'),el('p','quiet','Every item, with what Vera changed and why.'),found));
   p.appendChild(add(block('Run history'),$('histWrap'),$('histEmpty')));
   var ul=el('ul','links');ul.appendChild(add(el('li'),link(PUB.repoUrl,'Read the code on GitHub')));
-  if(PUB.mcpUrl)ul.appendChild(add(el('li'),document.createTextNode('Ask your own Claude about the picks. Add this address as a custom connector (it can take a minute to wake up): '),el('code',null,PUB.mcpUrl)));
   return add(p,add(block('Build on it'),ul));
 }
 

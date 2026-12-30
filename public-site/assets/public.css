@@ -73,9 +73,9 @@ canvas.face{image-rendering:pixelated;display:block;aspect-ratio:1}
 .rows .c{text-align:right;max-width:42vw}
 .rows .w{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 #site .rows h3{font-size:20px}
-.more summary{min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--accent);cursor:pointer}
+.more summary{min-height:48px;font-size:16px}
 #site .more{border:0;padding:0}
-.more[open]>summary{display:none}
+.more[open]>summary .plus,.more:not([open])>summary .less{display:none}
 
 /* profiles */
 .staff{display:flex;flex-direction:column;gap:56px}
@@ -110,21 +110,27 @@ canvas.face{image-rendering:pixelated;display:block;aspect-ratio:1}
 .conf{border-top:1px solid var(--line)}
 .conf>details{border-bottom:1px solid var(--line)}
 .conf>details>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;min-height:64px}
-.conf summary::-webkit-details-marker{display:none}
+/* every section that opens has the same arrow, which turns when it is open */
+#site summary{list-style:none;cursor:pointer}
+#site summary::-webkit-details-marker{display:none}
+#site summary .open,#site :is(.more,.diff)>summary{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:600}
+#site :is(.list .more,.diff)>summary{min-height:44px;font-size:15px}
+summary .open::before,:is(.more,.diff)>summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+[open]>summary .open::before,:is(.more,.diff)[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+summary .open::before{order:1;margin-right:3px}
 .conf summary canvas{width:52px}
 .conf summary b{font:700 20px/1.2 var(--font-display);display:block}
 .conf summary span{font-size:15px;color:var(--muted)}
-.conf .open{color:var(--accent);font-weight:600}
 .conf .open::after{content:"Open"}.conf [open]>summary .open::after{content:"Close"}
 .conf .in{padding:4px 0 22px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .conf pre{margin:0;width:100%;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--font-body);background:var(--surface);border-radius:14px;padding:18px}
 #site .step{border:0;border-top:4px solid var(--wc);border-radius:0 0 14px 14px}
-#site .list{border:0;border-radius:20px}
+#site .list{border:0;border-radius:20px;width:100%}
+#site .list-head .btn{display:none}
 #site .histwrap{border:0;border-radius:14px}
 #site .role,#site .vd,#site .hist th,#site .diff dt,#site .grade{text-transform:none;letter-spacing:0}
 #site :is(.meta,.sub,.pr,.l3,.src,.vd,.sn,.ss,time,.hist th,.hist td,.hist .n,.diff dt,.diff dd,.log li,.tally,.chip,.issue){font-size:14px}
 #site .diff dd::before{font-size:14px;width:52px}
-#site .fold>summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:48px;display:flex;align-items:center}
 .links{margin:0;padding-left:20px}
 
 /* tablets and up: the name sits beside the office and both shrink together (--p runs from 0 to 1) */
@@ -140,7 +146,7 @@ canvas.face{image-rendering:pixelated;display:block;aspect-ratio:1}
   .rows li{grid-template-columns:112px minmax(0,1fr) minmax(0,120px);gap:16px}
   .rows .t{order:0}.rows .w{order:1;grid-column:auto}.rows .c{order:2}
   .prof{grid-template-columns:220px minmax(0,1fr);gap:30px}.portrait{height:340px}.portrait canvas{--s:420px}#profile-mochi .portrait{height:220px}
-  .habits{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .habits{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 }
 /* desktop: same behavior, with the tabs under the office instead of at the bottom */
 @media (min-width:1000px){

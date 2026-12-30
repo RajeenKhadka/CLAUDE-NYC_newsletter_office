@@ -11,7 +11,7 @@ import build
 def rendered(snapshot: dict | None = None) -> str:
     snapshot = snapshot or json.loads((build.HERE / "seed.json").read_text(encoding="utf-8"))
     return build.render(build.PAGE.read_text(encoding="utf-8"), snapshot, build.load_agents(),
-                        build.load_profiles(), "https://mcp.example/mcp", "https://site.example/")
+                        build.load_profiles(), "https://site.example/")
 
 
 def test_public_script_loads_before_the_page_script() -> None:
@@ -49,16 +49,23 @@ def test_every_agent_has_a_complete_profile() -> None:
     assert set(profiles) == {*build.AGENT_ORDER, "mochi"}
     for name in build.AGENT_ORDER:
         profile = profiles[name]
-        assert profile["job"] and profile["line"] and profile["bio"] and len(profile["habits"]) == 3
+        assert profile["job"] and profile["line"] and profile["bio"] and len(profile["habits"]) == 2
 
 
 def test_profiles_are_in_the_page_and_cannot_close_the_script_tag() -> None:
     evil = [{"id": "rio", "job": "", "line": "", "bio": "</script><script>alert(1)</script>", "habits": []}]
     page = build.render(build.PAGE.read_text(encoding="utf-8"), {"current": {"documents": {}}, "next": None},
-                        [], evil, "", "")
+                        [], evil, "")
     assert "<script>alert(1)" not in page
     data = re.search(r"window\.NYC_PUBLIC=(.*?);</script>", page).group(1)
     assert json.loads(data)["profiles"] == evil
+
+
+def test_page_does_not_show_the_data_service_address(monkeypatch) -> None:
+    snapshot = json.loads((build.HERE / "seed.json").read_text(encoding="utf-8"))
+    monkeypatch.setenv("SNAPSHOT_URL", "https://data.example")
+    monkeypatch.setattr(build, "fetch_snapshot", lambda _: snapshot)
+    assert "data.example" not in rendered(build.load_snapshot())
 
 
 def test_public_styles_come_after_the_office_styles() -> None:

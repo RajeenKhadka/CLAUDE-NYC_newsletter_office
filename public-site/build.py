@@ -78,8 +78,7 @@ def script_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def render(page: str, snapshot: dict, agents: list[dict], profiles: list[dict],
-           mcp_url: str, site_url: str) -> str:
+def render(page: str, snapshot: dict, agents: list[dict], profiles: list[dict], site_url: str) -> str:
     """Add the head tags, data and public script to the office page."""
     def meta(prop: str, content: str) -> str:
         return f'<meta property="{prop}" content="{html.escape(content)}">'
@@ -91,7 +90,7 @@ def render(page: str, snapshot: dict, agents: list[dict], profiles: list[dict],
     if site_url:
         site_url = site_url.rstrip("/")
         tags += [meta("og:url", site_url + "/"), meta("og:image", site_url + "/preview.png")]
-    data = {"snapshot": snapshot, "agents": agents, "profiles": profiles, "mcpUrl": mcp_url, "repoUrl": REPO_URL}
+    data = {"snapshot": snapshot, "agents": agents, "profiles": profiles, "repoUrl": REPO_URL}
     # Loaded before the page's own script, which asks for its data as it starts
     tags += [f"<script>window.NYC_PUBLIC={script_json(data)};</script>", '<script src="public.js"></script>']
 
@@ -112,9 +111,8 @@ def render(page: str, snapshot: dict, agents: list[dict], profiles: list[dict],
 
 
 def main() -> None:
-    base_url = os.environ.get("SNAPSHOT_URL", "").rstrip("/")
     out = render(PAGE.read_text(encoding="utf-8"), load_snapshot(), load_agents(), load_profiles(),
-                 f"{base_url}/mcp" if base_url else "", os.environ.get("RENDER_EXTERNAL_URL", ""))
+                 os.environ.get("RENDER_EXTERNAL_URL", ""))
     dist = HERE / "dist"
     shutil.rmtree(dist, ignore_errors=True)
     shutil.copytree(HERE / "assets", dist)
