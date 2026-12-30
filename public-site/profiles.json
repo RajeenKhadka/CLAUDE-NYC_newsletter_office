@@ -1,0 +1,105 @@
+[
+  {
+    "id": "rio",
+    "job": "Happy hours",
+    "line": "It’s 5 o’clock somewhere.",
+    "bio": "I’m Rio. I have never been late to anything that ends at 7. My doctor asked how many drinks a week. I sent a spreadsheet, sorted by neighborhood.",
+    "habits": [
+      [
+        "At the desk",
+        "Dancing whenever oysters drop below $2"
+      ],
+      [
+        "Friendly rival",
+        "Basil. We both claimed the half-price wings. It’s in mediation"
+      ]
+    ]
+  },
+  {
+    "id": "fern",
+    "job": "Free events",
+    "line": "Free is my favorite price.",
+    "bio": "I’m Fern. I haven’t paid for an evening out since I got here. I own eleven tote bags and I’ve never bought one. If there’s a sign-up sheet, I’ve signed it.",
+    "habits": [
+      [
+        "At the desk",
+        "Looking out the window, because the view is free"
+      ],
+      [
+        "Friendly rival",
+        "Juno. I saw that free concert first. She says she heard it first"
+      ]
+    ]
+  },
+  {
+    "id": "basil",
+    "job": "Food",
+    "line": "Who’s hungry?",
+    "bio": "I’m Basil. I’m here for taco nights, lunch specials and any market with samples. I had a light lunch today. Then I had the other four. The hat does not come off.",
+    "habits": [
+      [
+        "At the desk",
+        "Humming. It’s always about dumplings"
+      ],
+      [
+        "Friendly rival",
+        "Rio, who believes wings are a drink"
+      ]
+    ]
+  },
+  {
+    "id": "juno",
+    "job": "Music",
+    "line": "Soundcheck!",
+    "bio": "I’m Juno. I liked that band before they had a drummer. I skip the arenas, because if you can park there, it isn’t a gig. The headphones aren’t plugged into anything. Please don’t tell Vera.",
+    "habits": [
+      [
+        "At the desk",
+        "Dancing to something you haven’t heard of"
+      ],
+      [
+        "Friendly rival",
+        "Fern, who thinks the best genre is free"
+      ]
+    ]
+  },
+  {
+    "id": "vera",
+    "job": "Fact-checker",
+    "line": "Trust, but verify.",
+    "bio": "I’m Vera. I re-open every link the others send me. If the page doesn’t say it, we don’t say it. People call me strict. I ask them for a source.",
+    "habits": [
+      [
+        "At the desk",
+        "Coffee, then the coffee after that"
+      ],
+      [
+        "Friendly rival",
+        "Everyone, one closing time at a time"
+      ]
+    ]
+  },
+  {
+    "id": "boss",
+    "job": "Manager",
+    "line": "My door is always open.",
+    "bio": "I’m the Boss. My door is glass, so it hardly matters. I choose the best picks of the week, then take full credit in a meeting I also scheduled.",
+    "habits": [
+      [
+        "At the desk",
+        "Rarely. Try the putting green"
+      ],
+      [
+        "Friendly rival",
+        "The last three feet of carpet"
+      ]
+    ]
+  },
+  {
+    "id": "mochi",
+    "job": "Office cat",
+    "line": "",
+    "bio": "Mochi has no model, no instructions and no deadline. He has knocked four mugs off four desks and was named employee of the month.",
+    "habits": []
+  }
+]
